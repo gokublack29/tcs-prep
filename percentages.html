@@ -280,6 +280,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
   <div class="callout">
     <h3>Same formula: keeping spend constant</h3>
     <p>Trigger: <strong>"price rises R%, how much must consumption fall so total spend stays the same?"</strong> Answer: cut consumption by <span class="frac"><span>R</span><span>100 + R</span></span> x 100 %. Price up 50% means consume <span class="frac"><span>50</span><span>150</span></span> = <strong>33.33% less</strong>.</p>
+    <p>Reverse trigger (IndiaBIX): <strong>"price falls R%, how much can consumption rise so total spend stays the same?"</strong> Answer: increase consumption by <span class="frac"><span>R</span><span>100 - R</span></span> x 100 %. Price down 20% means consume <span class="frac"><span>20</span><span>80</span></span> = <strong>25% more</strong> - base 100 check: Rs.100 of spend at Rs.80/unit buys 1.25 units instead of 1.</p>
     <p>Exam shortcut for both rows above: <strong>set the base to 100</strong>, compute the other value, then use the core % change row. It is slower to write but almost impossible to get backwards.</p>
   </div>
 </section>
@@ -318,6 +319,8 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
     <div>
       <p class="formula"><span class="plain">P x ( 1 -</span> <span class="frac"><span>R</span><span>100</span></span> <span class="plain">)<sup>n</sup></span></p>
       <p class="ex"><strong>Example:</strong> Rs.50,000 depreciating at 10% for 2 years = 50,000 x 0.90<sup>2</sup> = <strong>Rs.40,500</strong></p>
+      <p class="formula" style="margin-top:10px"><span class="frac"><span>P</span><span>( 1 - <span class="frac"><span>R</span><span>100</span></span> )<sup>n</sup></span></span> <span class="plain">n years ago</span></p>
+      <p class="ex"><strong>Example:</strong> now worth Rs.40,500 at 10% depreciation, 2 years ago = 40,500 x <span class="frac"><span>1</span><span>0.90<sup>2</sup></span></span> = <strong>Rs.50,000</strong></p>
     </div>
   </div>
 </section>
@@ -395,7 +398,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
     <li><span class="n">4</span><span><strong>Percentage points are not percent.</strong> A rise from 20% to 25% is +5 percentage points, but a 25% increase in relative terms (<span class="frac"><span>5</span><span>20</span></span>). Options exploit this confusion.</span></li>
   </ul>
   <div class="footrow">
-    <p>Formulas from PrepInsta Percentages Formulas page (checked 20 Dec 2026), typeset with corrections noted inline. Next: <a href="index.html#pad">back to the 5-day pad</a>, or drill percentages on the <a href="https://prepinsta.com/percentages/questions/" target="_blank" rel="noopener">PrepInsta question set</a>.</p>
+    <p>Formulas from PrepInsta Percentages Formulas page, cross-checked against IndiaBIX Percentage Formulas (both checked 20 Dec 2026), typeset with corrections noted inline. Next: <a href="index.html#pad">back to the 5-day pad</a>, or drill percentages on the <a href="https://prepinsta.com/percentages/questions/" target="_blank" rel="noopener">PrepInsta question set</a>.</p>
     <button type="button" onclick="window.print()" style="font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;color:var(--ink)">Print this sheet</button>
   </div>
 </section>
