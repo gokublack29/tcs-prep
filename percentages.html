@@ -111,7 +111,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
     </nav>
   </div>
   <h1>Percentages<span class="pct"> %</span></h1>
-  <p class="hero-sub">Every formula on the PrepInsta percentages page, typeset so the fractions are actually readable. Each row gives the trigger words, the formula big, and one worked example. Source corrections are flagged where PrepInsta printed it wrong.</p>
+  <p class="hero-sub">Every formula on the PrepInsta percentages page, typeset so the fractions are actually readable, plus the 6 question patterns from PrepInsta's tips and how-to-solve-quickly pages. Each row gives the trigger words, the formula big, and one worked example. Source corrections are flagged where PrepInsta printed it wrong.</p>
   <nav class="jump" aria-label="Jump to formula group">
     <a href="#core">Core 4</a>
     <a href="#change">Increase / decrease</a>
@@ -120,6 +120,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
     <a href="#pop">Population</a>
     <a href="#diff">% difference</a>
     <a href="#fractions">Fractions</a>
+    <a href="#types">Question types</a>
     <a href="#quiz">Self-test</a>
   </nav>
 </header>
@@ -177,6 +178,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
   <div class="callout">
     <h3>x% as a fraction</h3>
     <p>x% means x hundredths: <strong>x% = <span class="frac"><span>x</span><span>100</span></span></strong>. So 10% = <span class="frac"><span>10</span><span>100</span></span> = <span class="frac"><span>1</span><span>10</span></span>, and 25% = <span class="frac"><span>1</span><span>4</span></span>. When the % converts to a small fraction, multiply by the fraction instead of doing decimal % - it is faster and exact.</p>
+    <p style="margin-top:10px"><strong>Swap trick:</strong> a% of b = b% of a, always. If 20% of a = b, then b% of 20 is the same number - both equal <span class="frac"><span>20a</span><span>100</span></span> worked through. When one side has ugly numbers and the swapped side has round ones, swap.</p>
   </div>
 </section>
 
@@ -353,10 +355,47 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
       <tr><td class="n">1/4</td><td>25%</td><td class="n">1/10</td><td>10%</td><td class="n">5/8</td><td>62.5%</td></tr>
       <tr><td class="n">1/5</td><td>20%</td><td class="n">1/11</td><td>9.09%</td><td class="n">7/8</td><td>87.5%</td></tr>
       <tr><td class="n">1/6</td><td>16.67%</td><td class="n">1/12</td><td>8.33%</td><td class="n">3/8</td><td>37.5%</td></tr>
+      <tr><td class="n">1/7</td><td>14.29%</td><td class="n">1/13</td><td>7.69%</td><td class="n">1/14</td><td>7.14%</td></tr>
+      <tr><td class="n">1/15</td><td>6.67%</td><td class="n">1/16</td><td>6.25%</td><td class="n">1/20</td><td>5%</td></tr>
     </tbody>
   </table>
   </div>
   <p class="note">Built from the fractions, not memorised decimals: 1/6 = 16.67% because 1/3 = 33.33% halved; 3/8 = 37.5% because 1/8 = 12.5% tripled.</p>
+</section>
+
+<section class="sheet" id="types" aria-labelledby="types-h">
+  <h2 id="types-h">6 question patterns - say the method, then open</h2>
+  <p class="lede">These are the exact types PrepInsta drills on its tips and how-to-solve-quickly pages. Read the question, name the one-line method out loud, then open the row to check. That naming step is the whole skill.</p>
+
+  <details class="quiz">
+    <summary><span class="n">1</span><span>Mixtures: 60 litres is 80% milk. How much water is added so milk becomes 60%?</span></summary>
+    <p class="ans"><span class="got">20 litres</span> - fix the unchanged component. Milk stays 60 x 80% = 48 litres. New total at 60% milk = 48 x <span class="frac"><span>100</span><span>60</span></span> = 80 litres, so water added = 80 - 60 = <strong>20 litres</strong>. Twin trick (weighted mix): 6 parts at 25% + 4 parts at 30% in a 10-part vessel = <span class="frac"><span>6x25 + 4x30</span><span>10</span></span> = 27% - always take parts summing to 10.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">2</span><span>Fraction: numerator up 50%, denominator down 10%, new value is 4/5. Original fraction?</span></summary>
+    <p class="ans"><span class="got">12/25</span> - treat each part as a bracket: <span class="frac"><span>x</span><span>y</span></span> x <span class="frac"><span>150</span><span>100</span></span> x <span class="frac"><span>100</span><span>90</span></span> = <span class="frac"><span>4</span><span>5</span></span>, so <span class="frac"><span>x</span><span>y</span></span> = <span class="frac"><span>4</span><span>5</span></span> x <span class="frac"><span>90</span><span>150</span></span> = <span class="frac"><span>12</span><span>25</span></span>. Same bracket method as successive changes, applied top and bottom separately.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">3</span><span>Income: Ajay spends 40% of salary and saves Rs.480/month. Salary?</span></summary>
+    <p class="ans"><span class="got">Rs.800</span> - leftover % method. Saving = 100 - 40 = 60%, and 60% of salary = 480, so salary = 480 x <span class="frac"><span>100</span><span>60</span></span> = <strong>800</strong>. Whenever a rupees amount is "the rest", convert it to its % first, then scale to 100%.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">4</span><span>Population: 3,000 falls 4% in year 1, rises 5% in year 2. Final population?</span></summary>
+    <p class="ans"><span class="got">3,024</span> - multiply brackets, one per year: 3,000 x 0.96 x 1.05 = <strong>3,024</strong>. Net change is only +0.8%, not +1%, because the 5% rise applies to the smaller 2,880. Mixed up-then-down years are where formula-memorising fails and brackets win.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">5</span><span>Profit and loss: cost of 20 chairs = selling price of x tables. Profit is 25%. Find x.</span></summary>
+    <p class="ans"><span class="got">16 tables</span> - use the SP/CP ratio. Profit 25% means SP = 1.25 x CP per table. Since 20 chairs' cost equals x tables' selling price: x = <span class="frac"><span>20</span><span>1.25</span></span> = <strong>16</strong>. Set CP = 100 whenever a profit % appears - SP 125 is easier to ratio with than any formula.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">6</span><span>Swap trick: if 20% of a = b, then b% of 20 equals what % of a?</span></summary>
+    <p class="ans"><span class="got">4% of a</span> - a% of b always equals b% of a. Here b = 20% of a, so b% of 20 = 20% of b = 20% of (20% of a) = <span class="frac"><span>20</span><span>100</span></span> x <span class="frac"><span>20</span><span>100</span></span> x a = <strong>4% of a</strong>. Test: a = 100 gives b = 20, and 20% of 20 = 4.</p>
+  </details>
 </section>
 
 <section class="sheet" id="quiz" aria-labelledby="quiz-h">
@@ -398,7 +437,7 @@ details.quiz .ans .got{color:var(--coding);font-weight:800}
     <li><span class="n">4</span><span><strong>Percentage points are not percent.</strong> A rise from 20% to 25% is +5 percentage points, but a 25% increase in relative terms (<span class="frac"><span>5</span><span>20</span></span>). Options exploit this confusion.</span></li>
   </ul>
   <div class="footrow">
-    <p>Formulas from PrepInsta Percentages Formulas page, cross-checked against IndiaBIX Percentage Formulas (both checked 20 Dec 2026), typeset with corrections noted inline. Next: <a href="index.html#pad">back to the 5-day pad</a>, or drill percentages on the <a href="https://prepinsta.com/percentages/questions/" target="_blank" rel="noopener">PrepInsta question set</a>.</p>
+    <p>Formulas and question types from PrepInsta Percentages Formulas, Tips and Tricks, and How To Solve Quickly pages, cross-checked against IndiaBIX Percentage Formulas (all checked 20 Dec 2026), typeset with corrections noted inline. Next: <a href="index.html#pad">back to the 5-day pad</a>, or drill percentages on the <a href="https://prepinsta.com/percentages/questions/" target="_blank" rel="noopener">PrepInsta question set</a>.</p>
     <button type="button" onclick="window.print()" style="font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;color:var(--ink)">Print this sheet</button>
   </div>
 </section>
