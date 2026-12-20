@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 2,
+  "title": "Design System: TCS iON NQT Prep Pad",
+  "tokens": {
+    "colors": {
+      "paper": "#ffffff",
+      "desk": "#ddd9cf",
+      "ink": "#171512",
+      "ink-soft": "#454036",
+      "faint": "#6b6557",
+      "hair": "#ddd6c6",
+      "signal": "#c2410c",
+      "signal-bright": "#e4572e",
+      "signal-wash": "#fdf0e7",
+      "quant": "#1d4ed8",
+      "quant-wash": "#eef3ff",
+      "verbal": "#6b21a8",
+      "verbal-wash": "#f5eefc",
+      "coding": "#136f37",
+      "coding-wash": "#ecf6ee",
+      "reason": "#9a3412",
+      "reason-wash": "#fdf0e7",
+      "hover-wash": "#faf7f0",
+      "selection": "#ffd9c9",
+      "perf-line": "#cfc8b6"
+    },
+    "cssCustomProperties": {
+      "--paper": "#ffffff",
+      "--desk": "#ddd9cf",
+      "--ink": "#171512",
+      "--ink-soft": "#454036",
+      "--faint": "#6b6557",
+      "--hair": "#ddd6c6",
+      "--signal": "#c2410c",
+      "--signal-bright": "#e4572e",
+      "--signal-wash": "#fdf0e7",
+      "--quant": "#1d4ed8",
+      "--quant-wash": "#eef3ff",
+      "--verbal": "#6b21a8",
+      "--verbal-wash": "#f5eefc",
+      "--coding": "#136f37",
+      "--coding-wash": "#ecf6ee",
+      "--reason": "#9a3412",
+      "--reason-wash": "#fdf0e7",
+      "--radius": "14px"
+    },
+    "fonts": {
+      "family": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "fontFamily": "Libre Franklin",
+      "fontWeightRange": "100 900",
+      "font-style": "normal",
+      "font-display": "swap",
+      "sources": [
+        "assets/fonts/libre-franklin-latin.woff2",
+        "assets/fonts/libre-franklin-latin-ext.woff2"
+      ],
+      "subsets": ["latin", "latin-ext"]
+    },
+    "typography": {
+      "display": {
+        "fontFamily": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "fontSize": "clamp(3.4rem, 9vw, 6rem)",
+        "fontWeight": 900,
+        "lineHeight": 0.96,
+        "letterSpacing": "-0.035em"
+      },
+      "headline": {
+        "fontFamily": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "fontSize": "34px",
+        "fontWeight": 900,
+        "letterSpacing": "-0.025em"
+      },
+      "title": {
+        "fontFamily": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "fontSize": "26px",
+        "fontWeight": 800,
+        "letterSpacing": "-0.015em"
+      },
+      "body": {
+        "fontFamily": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "fontSize": "17px",
+        "lineHeight": 1.55
+      },
+      "label": {
+        "fontFamily": "\"Libre Franklin\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "fontSize": "15px",
+        "fontWeight": 700,
+        "letterSpacing": "0.06em"
+      }
+    },
+    "rounded": {
+      "sheet": "6px",
+      "panel": "14px",
+      "stamp": "4px",
+      "checkbox": "7px",
+      "pill": "999px",
+      "today": "10px",
+      "focus": "4px"
+    },
+    "spacing": {
+      "page": "28px 18px 64px",
+      "sheet": "34px 44px 40px",
+      "stack": "26px",
+      "hero-gap": "40px",
+      "task": "15px 10px",
+      "panel": "22px 24px",
+      "rail-row": "11px 18px"
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 22px 55px rgba(23,21,18,.20),0 3px 10px rgba(23,21,18,.12)"
+      },
+      {
+        "name": "today-ring",
+        "value": "inset 0 0 0 3px var(--signal)"
+      }
+    ]
+  },
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff" },
+      "desk": { "role": "neutral", "displayName": "Desk Grey", "canonical": "#ddd9cf" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#171512" },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#454036" },
+      "faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "#6b6557" },
+      "hair": { "role": "neutral", "displayName": "Hairline", "canonical": "#ddd6c6" },
+      "signal": { "role": "primary", "displayName": "Signal Orange", "canonical": "#c2410c" },
+      "signal-bright": { "role": "primary", "displayName": "Signal Bright", "canonical": "#e4572e" },
+      "signal-wash": { "role": "primary", "displayName": "Signal Wash", "canonical": "#fdf0e7" },
+      "quant": { "role": "secondary", "displayName": "Quant Blue", "canonical": "#1d4ed8" },
+      "quant-wash": { "role": "secondary", "displayName": "Quant Wash", "canonical": "#eef3ff" },
+      "verbal": { "role": "secondary", "displayName": "Verbal Purple", "canonical": "#6b21a8" },
+      "verbal-wash": { "role": "secondary", "displayName": "Verbal Wash", "canonical": "#f5eefc" },
+      "coding": { "role": "secondary", "displayName": "Coding Green", "canonical": "#136f37" },
+      "coding-wash": { "role": "secondary", "displayName": "Coding Wash", "canonical": "#ecf6ee" },
+      "reason": { "role": "secondary", "displayName": "Reason Rust", "canonical": "#9a3412" },
+      "reason-wash": { "role": "secondary", "displayName": "Reason Wash", "canonical": "#fdf0e7" },
+      "hover-wash": { "role": "neutral", "displayName": "Hover Wash", "canonical": "#faf7f0" },
+      "selection": { "role": "neutral", "displayName": "Selection Wash", "canonical": "#ffd9c9" },
+      "perf-line": { "role": "neutral", "displayName": "Perf Line", "canonical": "#cfc8b6" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero date numeral only." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings on each sheet." },
+      "title": { "displayName": "Title", "purpose": "Today's task heading." },
+      "body": { "displayName": "Body", "purpose": "Default page text at 17px with 1.55 line height." },
+      "label": { "displayName": "Label", "purpose": "Today meta lines and tracked meta text." }
+    },
+    "shadows": [
+      { "name": "sheet-lift", "value": "0 22px 55px rgba(23,21,18,.20),0 3px 10px rgba(23,21,18,.12)", "purpose": "Offset shadow under each white sheet on the desk ground." },
+      { "name": "today-ring", "value": "inset 0 0 0 3px var(--signal)", "purpose": "Inner ring marking today's row in the date rail." }
+    ],
+    "motion": [
+      { "name": "stamp-ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Easing for the stamp transition and stamp-in animation." },
+      { "name": "stamp-transition", "value": "transform .35s cubic-bezier(.16,1,.3,1),background .35s", "purpose": "Stamp state transition in index.html." },
+      { "name": "stamp-in", "value": "stamp-in .45s cubic-bezier(.16,1,.3,1)", "purpose": "Scale-in animation when today's last task is ticked." }
+    ],
+    "breakpoints": [
+      { "name": "max-900", "value": "900px" },
+      { "name": "max-640", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signal orange pill for the main action link in today's block.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Open official practice test</a>",
+      "css": ".ds-btn-primary{display:inline-block;background:#c2410c;border:2px solid #c2410c;color:#ffffff;font-weight:800;font-size:16.5px;text-decoration:none;border-radius:999px;padding:9px 16px;transition:background .2s,border-color .2s;} .ds-btn-primary:hover{background:#171512;border-color:#171512;color:#ffffff;} .ds-btn-primary:focus-visible{outline:3px solid #e4572e;outline-offset:3px;border-radius:4px;}"
+    },
+    {
+      "name": "Secondary Button and Nav Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with an ink border for secondary links, navigation, and reset.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">PrepInsta papers</a>",
+      "css": ".ds-btn-secondary{display:inline-block;background:#ffffff;border:2px solid #171512;color:#171512;font-weight:800;font-size:16.5px;text-decoration:none;border-radius:999px;padding:9px 16px;transition:background .2s,color .2s;} .ds-btn-secondary:hover{background:#171512;color:#ffffff;} .ds-btn-secondary:focus-visible{outline:3px solid #e4572e;outline-offset:3px;border-radius:4px;}"
+    },
+    {
+      "name": "Sheet Card",
+      "kind": "card",
+      "refersTo": "card-sheet",
+      "description": "White sheet on the desk ground with the sheet lift shadow.",
+      "html": "<section class=\"ds-sheet\"><h2>Eight sheets. Tick one block at a time.</h2><p>About 3 focused hours a day.</p></section>",
+      "css": ".ds-sheet{background:#ffffff;max-width:1120px;margin:0 auto 26px;border-radius:6px;box-shadow:0 22px 55px rgba(23,21,18,.20),0 3px 10px rgba(23,21,18,.12);padding:34px 44px 40px;position:relative;color:#171512;} .ds-sheet h2{font-size:34px;font-weight:900;letter-spacing:-.025em;margin:6px 0 6px;} .ds-sheet p{color:#454036;}"
+    },
+    {
+      "name": "Date Rail",
+      "kind": "custom",
+      "refersTo": "card-panel",
+      "description": "Bordered panel listing the pad dates, with today and exam rows marked.",
+      "html": "<aside class=\"ds-rail\"><h2>THE PAD</h2><a class=\"ds-row is-today\" href=\"#\"><span class=\"ds-date\">17</span><span class=\"ds-label\">Diagnostic + maths</span></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-date\">18</span><span class=\"ds-label\">Maths + reasoning</span></a></aside>",
+      "css": ".ds-rail{border:2px solid #171512;border-radius:14px;overflow:hidden;background:#ffffff;color:#171512;} .ds-rail h2{background:#171512;color:#ffffff;font-size:16px;letter-spacing:.2em;padding:13px 18px;} .ds-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid #ddd6c6;color:#171512;text-decoration:none;font-variant-numeric:tabular-nums;} .ds-row:hover{background:#faf7f0;} .ds-row.is-today{background:#fdf0e7;box-shadow:inset 0 0 0 3px #c2410c;} .ds-row.is-today .ds-date{color:#c2410c;} .ds-date{font-weight:800;font-size:19px;} .ds-rail a:focus-visible{outline:3px solid #e4572e;outline-offset:3px;}"
+    },
+    {
+      "name": "Days Left Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Rotated bordered stamp stating days to the exam, green when today is done.",
+      "html": "<div class=\"ds-stamp\">8 DAYS TO EXAM</div>",
+      "css": ".ds-stamp{display:inline-block;border:3px solid #c2410c;color:#c2410c;font-weight:800;font-size:19px;letter-spacing:.08em;padding:9px 15px;transform:rotate(-2deg);border-radius:4px;background:#fdf0e7;transition:transform .35s cubic-bezier(.16,1,.3,1),background .35s;} .ds-stamp:hover{transform:rotate(-2deg) scale(1.03);}"
+    },
+    {
+      "name": "Task Checkbox",
+      "kind": "input",
+      "refersTo": "task-checkbox",
+      "description": "Large bordered checkbox for ticking a prep block off.",
+      "html": "<label class=\"ds-task\"><input class=\"ds-check\" type=\"checkbox\" checked><span>Percentages + Ratio practice</span></label>",
+      "css": ".ds-task{display:flex;gap:15px;align-items:flex-start;padding:15px 10px;border-bottom:1px solid #ddd6c6;cursor:pointer;border-radius:6px;color:#171512;font-size:19px;line-height:1.4;} .ds-task:hover{background:#faf7f0;} .ds-check{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin-top:1px;border:3px solid #171512;border-radius:7px;background-color:#136f37;border-color:#136f37;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:center;background-size:19px;cursor:pointer;} .ds-check:focus-visible{outline:3px solid #e4572e;outline-offset:2px;}"
+    },
+    {
+      "name": "Free Tag",
+      "kind": "chip",
+      "refersTo": "chip-free",
+      "description": "Green pill tag for free resources.",
+      "html": "<span class=\"ds-tag-free\">FREE QUESTIONS</span>",
+      "css": ".ds-tag-free{font-size:13px;font-weight:800;letter-spacing:.1em;white-space:nowrap;padding:6px 11px;border-radius:999px;border:2px solid #136f37;color:#136f37;background:#ecf6ee;}"
+    },
+    {
+      "name": "Official Tag",
+      "kind": "chip",
+      "refersTo": "chip-official",
+      "description": "Blue pill tag for the included official resource.",
+      "html": "<span class=\"ds-tag-official\">INCLUDED - DO FIRST</span>",
+      "css": ".ds-tag-official{font-size:13px;font-weight:800;letter-spacing:.1em;white-space:nowrap;padding:6px 11px;border-radius:999px;border:2px solid #1d4ed8;color:#1d4ed8;background:#eef3ff;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tear-Off Countdown Pad",
+    "overview": "White matte sheets sit on a grey desk. Each sheet is one section of an eight-day exam countdown, and only today's sheet is live. Black ink does most of the work. Signal orange marks today and the exam, and subject colours stay fixed to their subjects. The page reads as printed stationery because the sheets carry perforated edges, hairline seams, heavy ink rules, and tabular numerals. A rotated stamp states the days left and turns green when today's blocks are done.",
+    "keyCharacteristics": [
+      "White paper sheets (6px radius) stacked on a warm grey desk ground (#ddd9cf).",
+      "Black ink text and 2px to 3px ink borders carry structure inside each sheet.",
+      "Signal orange (#c2410c) is reserved for today, the exam, and the days-left stamp.",
+      "Subject colours are fixed: blue for quantitative, purple for verbal, rust for reasoning, green for coding and done states.",
+      "Tabular numerals keep dates, counts, and table figures aligned."
+    ],
+    "rules": [
+      { "name": "The Signal Rule", "body": "Signal orange marks today and the exam only.", "section": "colors" },
+      { "name": "The Subject Rule", "body": "Each subject keeps its own colour wherever subjects are labelled.", "section": "colors" },
+      { "name": "The Wash Rule", "body": "Pale washes (#fdf0e7, #eef3ff, #f5eefc, #ecf6ee) carry state and subject tints behind ink text.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Dates, day counts, table figures, and exam numbers use tabular numerals.", "section": "typography" },
+      { "name": "The Paper-on-Desk Rule", "body": "Paper lifts off the desk with the sheet shadow, and nothing inside a sheet casts a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reserve signal orange (#c2410c) for today, the exam, and the days-left stamp.",
+      "Do set dates, counts, and table figures in tabular numerals.",
+      "Do keep sheet corners at 6px and bordered panel corners at 14px.",
+      "Do lift sheets off the desk with the sheet shadow and keep panel interiors flat.",
+      "Do mark completed work in coding green (#136f37), including checked boxes and the finished stamp.",
+      "Do keep Libre Franklin as the single type family, loaded locally at weight 100 900."
+    ],
+    "donts": [
+      "Don't use signal orange for a subject, a resource tag, or a done state.",
+      "Don't swap subject colours between quantitative, verbal, reasoning, and coding.",
+      "Don't add drop shadows inside a sheet.",
+      "Don't round sheets to the 14px panel radius or pills to a small radius.",
+      "Don't load Libre Franklin from a webfont service or add a second display family.",
+      "Don't set the page in a dark colour scheme."
+    ]
+  }
+}
