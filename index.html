@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>TCS iON NQT - 5-Day Prep Pad - Exam 25 Dec 2026</title>
+<meta name="description" content="A tickable 5-day prep pad for TCS iON NQT (IT) on 25 December 2026: today's tasks, exam pattern, and the best free resources.">
+<style>
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/libre-franklin-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215, U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/libre-franklin-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --paper:#ffffff;
+  --desk:#ddd9cf;
+  --ink:#171512;
+  --ink-soft:#454036;
+  --faint:#6b6557;
+  --hair:#ddd6c6;
+  --signal:#c2410c;
+  --signal-bright:#e4572e;
+  --signal-wash:#fdf0e7;
+  --quant:#1d4ed8;
+  --quant-wash:#eef3ff;
+  --verbal:#6b21a8;
+  --verbal-wash:#f5eefc;
+  --coding:#136f37;
+  --coding-wash:#ecf6ee;
+  --reason:#9a3412;
+  --reason-wash:#fdf0e7;
+  --selection:#ffd9c9;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--desk);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.55;
+  padding:28px 18px 64px;
+  scrollbar-color:var(--ink) var(--desk);
+}
+body::-webkit-scrollbar{width:12px}
+body::-webkit-scrollbar-track{background:var(--desk)}
+body::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--desk);border-radius:8px}
+::selection{background:#ffd9c9;color:var(--ink)}
+:focus-visible{outline:3px solid var(--signal-bright);outline-offset:3px;border-radius:4px}
+a{color:var(--quant);text-underline-offset:3px}
+a:hover{color:var(--signal)}
+.sheet{
+  background:var(--paper);
+  max-width:1120px;
+  margin:0 auto 26px;
+  border-radius:6px;
+  box-shadow:0 22px 55px rgba(23,21,18,.20),0 3px 10px rgba(23,21,18,.12);
+  padding:34px 44px 40px;
+  position:relative;
+}
+.perf{
+  height:16px;margin:-18px -20px 22px;
+  background-image:radial-gradient(circle at 9px 8px,var(--desk) 5px,transparent 5.5px);
+  background-size:26px 16px;background-repeat:repeat-x;
+  border-bottom:2px dashed #cfc8b6;
+}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  border-bottom:3px solid var(--ink);padding-bottom:16px;
+}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand b{color:var(--signal)}
+nav.mainnav{display:flex;gap:6px;flex-wrap:wrap}
+nav.mainnav a{
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;
+  padding:8px 13px;border:2px solid var(--ink);border-radius:999px;
+}
+nav.mainnav a:hover{background:var(--ink);color:#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:40px;margin-top:26px}
+h1{
+  font-size:clamp(3.4rem,9vw,6rem);
+  line-height:.96;font-weight:900;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+}
+h1 .thin{color:var(--signal)}
+.hero-sub{font-size:21px;color:var(--ink-soft);max-width:34ch;margin-top:12px;line-height:1.4}
+.stamp{
+  display:inline-block;margin-top:20px;
+  border:3px solid var(--signal);color:var(--signal);
+  font-weight:800;font-size:19px;letter-spacing:.08em;
+  padding:9px 15px;transform:rotate(-2deg);border-radius:4px;background:var(--signal-wash);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),background .35s;
+}
+.stamp.done{background:var(--coding-wash);border-color:var(--coding);color:var(--coding)}
+@keyframes stamp-in{0%{transform:rotate(-2deg) scale(1.35)}100%{transform:rotate(-2deg) scale(1)}}
+.stamp.slam{animation:stamp-in .45s cubic-bezier(.16,1,.3,1)}
+.today-block{margin-top:30px}
+.today-title{font-size:26px;font-weight:800;letter-spacing:-.015em;margin-bottom:4px}
+.today-meta{color:var(--faint);font-size:15px;font-weight:700;letter-spacing:.06em;margin-bottom:10px}
+.task{
+  display:flex;gap:15px;align-items:flex-start;
+  padding:15px 10px;border-bottom:1px solid var(--hair);cursor:pointer;border-radius:6px;
+}
+.task:hover{background:#faf7f0}
+.task input{
+  appearance:none;-webkit-appearance:none;flex:none;
+  width:28px;height:28px;margin-top:1px;
+  border:3px solid var(--ink);border-radius:7px;background:#fff;cursor:pointer;
+}
+.task input:checked{
+  background-color:var(--coding);border-color:var(--coding);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:19px;
+}
+.task input:focus-visible{outline:3px solid var(--signal-bright);outline-offset:2px}
+.task .txt{font-size:19px;line-height:1.4}
+.task input:checked ~ .txt{color:var(--faint)}
+.task .txt small{display:block;font-size:14.5px;color:var(--faint);text-decoration:none;margin-top:2px}
+.today-links{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.today-links a{
+  font-weight:800;font-size:16.5px;color:var(--ink);text-decoration:none;
+  border:2px solid var(--ink);border-radius:999px;padding:9px 16px;
+}
+.today-links a:hover{background:var(--ink);color:#fff}
+.today-links a.primary{background:var(--signal);border-color:var(--signal);color:#fff}
+.today-links a.primary:hover{background:var(--ink);border-color:var(--ink)}
+.rail{border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;align-self:start}
+.rail h2{background:var(--ink);color:#fff;font-size:16px;letter-spacing:.2em;padding:13px 18px}
+.rail a{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 18px;border-bottom:1px solid var(--hair);
+  color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums;
+}
+.rail a:last-child{border-bottom:none}
+.rail a:hover{background:#faf7f0}
+.rail .d{font-weight:800;font-size:19px}
+.rail .t{font-size:14.5px;color:var(--ink-soft);text-align:right;line-height:1.3}
+.rail .t .prog{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--coding)}
+.rail a.is-today{background:var(--signal-wash);box-shadow:inset 0 0 0 3px var(--signal)}
+.rail a.is-today .d{color:var(--signal)}
+.rail .todaytag{display:none;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--signal)}
+.rail a.is-today .todaytag{display:block}
+.rail a.exam-row .prog{color:var(--signal)}
+.rail-foot{padding:12px 18px;background:#faf7f0;font-size:14px;font-weight:700;color:var(--ink-soft)}
+section.sheet > h2{font-size:34px;font-weight:900;letter-spacing:-.025em;margin:6px 0 6px}
+.lede{color:var(--ink-soft);max-width:66ch;margin-bottom:22px}
+.table-scroll{overflow-x:auto}
+table.pattern{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.pattern th{
+  text-align:left;font-size:13.5px;letter-spacing:.16em;
+  border-bottom:3px solid var(--ink);padding:10px 12px 10px 0;
+}
+table.pattern td{padding:13px 12px 13px 0;border-bottom:1px solid var(--hair);font-size:17.5px;vertical-align:top}
+table.pattern td.num{font-weight:800;white-space:nowrap}
+table.pattern tr.total td{border-bottom:none;border-top:3px solid var(--ink);font-weight:800}
+.note{font-size:14.5px;color:var(--faint);max-width:66ch;margin-top:14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;margin-top:26px}
+.vs > div{padding:22px 24px}
+.vs .free{background:#faf7f0;border-left:1px solid var(--hair)}
+.vs h3{font-size:21px;margin-bottom:8px}
+.vs p{font-size:16.5px;color:var(--ink-soft)}
+.vs .price{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.day-sheet{border-top:2px solid var(--ink);padding-top:22px;margin-top:26px}
+.day-sheet:first-of-type{border-top:none;margin-top:6px;padding-top:6px}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.day-head h3{font-size:26px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.day-head h3 .when{color:var(--signal)}
+.day-head .block{font-weight:800;color:var(--faint);font-size:14px;letter-spacing:.1em}
+.day-sheet.is-today{background:var(--signal-wash);margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-radius:10px}
+.day-sheet.is-today .day-head h3{color:var(--signal)}
+.res-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 22px;align-items:start;
+  padding:20px 0;border-bottom:1px solid var(--hair);
+}
+.res-row:last-of-type{border-bottom:none}
+.res-row h3{font-size:22px;font-weight:800;letter-spacing:-.015em}
+.res-row h3 a{color:var(--ink);text-decoration-color:var(--signal-bright);text-decoration-thickness:3px;text-underline-offset:4px}
+.res-row h3 a:hover{color:var(--signal)}
+.res-row p{color:var(--ink-soft);max-width:62ch;font-size:16.5px;margin-top:3px}
+.tag{
+  font-size:13px;font-weight:800;letter-spacing:.1em;white-space:nowrap;
+  padding:6px 11px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);
+}
+.tag.free{border-color:var(--coding);color:var(--coding);background:var(--coding-wash)}
+.tag.official{border-color:var(--quant);color:var(--quant);background:var(--quant-wash)}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+.topics > div{padding:20px 20px 24px;border-left:1px solid var(--hair)}
+.topics > div:first-child{border-left:none}
+.topics h3{font-size:18px;margin-bottom:10px}
+.topics h3 span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.topics ul{list-style:none}
+.topics li{padding:6px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.35}
+.topics li:last-child{border-bottom:none}
+.topics .skip{color:var(--faint)}
+.exam-list{list-style:none;margin-top:8px}
+.exam-list li{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 4px;
+  border-bottom:1px solid var(--hair);font-size:18.5px;
+}
+.exam-list li:last-child{border-bottom:none}
+.exam-list .n{
+  flex:none;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;
+  font-variant-numeric:tabular-nums;margin-top:1px;
+}
+.footrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.footrow p{color:var(--faint);font-size:14.5px;max-width:62ch}
+button.reset{
+  font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+  background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;color:var(--ink);
+}
+button.reset:hover{background:var(--ink);color:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:700;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.syllabus-block{border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+.syllabus-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:18px 20px 14px;border-bottom:1px solid var(--hair)}
+.syllabus-head .kick{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--faint)}
+.syllabus-head h3{font-size:23px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.syllabus-head.dark{background:var(--ink);color:#fff;border-bottom-color:var(--ink)}
+.syllabus-head.dark .kick{color:var(--selection)}
+.syllabus-head.blue{background:var(--quant);color:#fff;border-bottom-color:var(--quant)}
+.syllabus-head.blue .kick{color:#dbeafe}
+.syllabus-cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.syllabus-cols.c2{grid-template-columns:1fr 1fr}
+.syllabus-cols.c4{grid-template-columns:repeat(4,1fr)}
+.syllabus-cols>div{padding:16px 18px 18px;border-left:1px solid var(--hair)}
+.syllabus-cols>div:first-child{border-left:none}
+.syllabus-cols h4{font-size:16.5px;margin-bottom:8px}
+.syllabus-cols h4 .sub{display:block;font-size:13px;color:var(--faint);font-weight:700;margin-top:1px}
+.syllabus-cols h4.hd{background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px}
+.syllabus-cols h4.hd.blue{background:var(--quant)}
+.syllabus-cols h4.hd .sub{color:var(--selection)}
+.syllabus-cols ul{list-style:none}
+.syllabus-cols li{padding:7px 0;border-bottom:1px solid var(--hair);font-size:15.5px;line-height:1.4;color:var(--ink-soft)}
+.syllabus-cols li:last-child{border-bottom:none}
+.syllabus-cols li strong{color:var(--ink)}
+.syllabus-cols .star{background:var(--ink)}
+.syllabus-cols .star h4{color:#fff}
+.syllabus-cols .star h4 .sub{color:var(--selection)}
+.syllabus-cols .star li{border-color:#3a352c;color:#e8e2d4}
+.syllabus-cols .star li strong{color:#fff}
+.syllabus-note{padding:13px 20px;background:#faf7f0;border-top:1px solid var(--hair);font-size:15px;color:var(--ink-soft)}
+@media (max-width:900px){
+  .syllabus-cols,.syllabus-cols.c2,.syllabus-cols.c4{grid-template-columns:1fr}
+  .syllabus-cols>div{border-left:none;border-top:1px solid var(--hair)}
+  .syllabus-cols>div:first-child{border-top:none}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .topics{grid-template-columns:1fr 1fr}
+  .topics > div:nth-child(3){border-left:none}
+  .topics > div{border-top:1px solid var(--hair)}
+  .topics > div:nth-child(-n+2){border-top:none}
+  .vs{grid-template-columns:1fr}
+  .vs .free{border-left:none;border-top:1px solid var(--hair)}
+}
+@media (max-width:640px){
+  body{padding:14px 10px 44px;font-size:16px}
+  .sheet{padding:22px 20px 26px}
+  .perf{margin:-8px -8px 14px}
+  .topbar{padding-bottom:10px;gap:10px}
+  nav.mainnav{flex-wrap:wrap;max-width:100%}
+  nav.mainnav a{padding:6px 10px;font-size:13.5px;white-space:nowrap}
+  table.pattern{min-width:560px}
+  .hero-grid{margin-top:16px;gap:22px}
+  h1{font-size:3.2rem}
+  .hero-sub{font-size:18px;margin-top:8px}
+  .stamp{margin-top:12px;font-size:16px;padding:7px 12px}
+  .today-block{margin-top:18px}
+  .today-title{font-size:23px}
+  .task{padding:10px 6px;gap:12px}
+  .task .txt{font-size:17.5px}
+  .task .txt small{display:none}
+  .today-links{margin-top:12px}
+  .today-links a{font-size:15px;padding:8px 13px}
+  .rail a{padding:8px 14px}
+  .topics{grid-template-columns:1fr}
+  .topics > div{border-left:none;border-top:1px solid var(--hair)}
+  .topics > div:first-child{border-top:none}
+  .res-row{grid-template-columns:1fr}
+  table.pattern td,table.pattern th{padding-right:8px}
+  .day-sheet.is-today{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stamp{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="sheet hero-sheet" id="today">
+  <div class="perf" aria-hidden="true"></div>
+  <div class="topbar">
+    <div class="brand">TCS iON NQT <b>prep pad</b></div>
+    <nav class="mainnav" aria-label="Page sections">
+      <a href="#pad">5-day pad</a>
+      <a href="#pattern">Pattern</a>
+      <a href="#resources">Resources</a>
+      <a href="#topics">Syllabus</a>
+      <a href="#examday">Exam day</a>
+    </nav>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <h1><span id="heroDayNum">20</span> <span class="thin" id="heroMonth">DEC</span></h1>
+      <p class="hero-sub" id="heroWeekday">Prep day 1 of 5. Exam is 25 Dec 2026 at a TCS iON centre.</p>
+      <div class="stamp" id="daysStamp">5 DAYS TO EXAM</div>
+
+      <div class="today-block today-sheet" id="todayTasks">
+        <h2 class="today-title" id="todayTitle">Diagnostic + maths basics</h2>
+        <p class="today-meta" id="todayMeta">TODAY · ABOUT 3 HOURS · 0 OF 3 DONE</p>
+
+        <label class="task"><input type="checkbox" class="task-check" data-key="d0t0"><span class="txt">Official TCS iON practice test<small>Dashboard → My Products → TCS iON NQT - IT → Get Started. Note your weak sections.</small></span></label>
+        <label class="task"><input type="checkbox" class="task-check" data-key="d0t1"><span class="txt">Percentages + Ratio practice<small>IndiaBIX percentage and ratio sets, timed. Aim for speed fixes, not perfection.</small></span></label>
+        <label class="task"><input type="checkbox" class="task-check" data-key="d0t2"><span class="txt">One Data Interpretation table set<small>Read the questions first, then the data. That order saves minutes.</small></span></label>
+
+        <div class="today-links">
+          <a class="primary" href="https://www.tcsion.com/hub/national-qualifier-test/it-career-readiness-pack" target="_blank" rel="noopener">Open official practice test</a>
+          <a href="https://placementpapers.app/tcs/previous-year-question-papers/" target="_blank" rel="noopener">Free PYQ papers</a>
+          <a href="https://exams.logicwiz.ai/mock-tests/tcs-nqt-style" target="_blank" rel="noopener">Free timed mock</a>
+          <a href="percentages.html">Percentages cheatsheet</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="rail" id="padRail" aria-label="Eight day pad">
+      <h2>THE PAD</h2>
+      <a href="#day-0"><span><span class="d">20</span> <span class="todaytag">TODAY</span></span><span class="t">Diagnostic + maths<span class="prog" data-prog="0"></span></span></a>
+      <a href="#day-1"><span><span class="d">21</span> <span class="todaytag">TODAY</span></span><span class="t">Verbal + reasoning<span class="prog" data-prog="1"></span></span></a>
+      <a href="#day-2"><span><span class="d">22</span> <span class="todaytag">TODAY</span></span><span class="t">Quant + Foundation mock<span class="prog" data-prog="2"></span></span></a>
+      <a href="#day-3"><span><span class="d">23</span> <span class="todaytag">TODAY</span></span><span class="t">Coding, timed<span class="prog" data-prog="3"></span></span></a>
+      <a href="#day-4"><span><span class="d">24</span> <span class="todaytag">TODAY</span></span><span class="t">Simulation + light revision<span class="prog" data-prog="4"></span></span></a>
+      <a href="#examday" class="exam-row"><span><span class="d">25</span></span><span class="t">EXAM DAY<span class="prog">TCS iON CENTRE</span></span></a>
+      <div class="rail-foot" id="overallProg">0 of 15 blocks ticked. Ticks save on this device.</div>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section class="sheet" id="pattern" aria-labelledby="pattern-h">
+  <h2 id="pattern-h">The paper you are walking into</h2>
+  <p class="lede">IT variant, checked on tcsion.com on 17 Dec 2026: 81 questions in 220 minutes, in-centre only, English only, no negative marking. Section clocks lock when time is up, so a finished section cannot be reopened.</p>
+  <div class="table-scroll">
+  <table class="pattern">
+    <thead><tr><th scope="col">Part</th><th scope="col">Questions</th><th scope="col">Time</th><th scope="col">What is tested</th></tr></thead>
+    <tbody>
+      <tr><td>Foundation - Numerical Ability</td><td class="num">20*</td><td class="num">25 min</td><td>Number system, arithmetic, statistics, data interpretation</td></tr>
+      <tr><td>Foundation - Verbal Ability</td><td class="num">25*</td><td class="num">25 min</td><td>Grammar, usage, reading comprehension</td></tr>
+      <tr><td>Foundation - Reasoning Ability</td><td class="num">20*</td><td class="num">25 min</td><td>Patterns, problem solving, propositional and visual reasoning</td></tr>
+      <tr><td>Advanced - Quant + Reasoning</td><td class="num">14-16*</td><td class="num">25 min</td><td>Harder versions of the same foundation topics</td></tr>
+      <tr><td>Advanced - Coding</td><td class="num">2*</td><td class="num">90 min</td><td>Two programming problems. You write the full program, including input reading</td></tr>
+      <tr><td>Psychometric</td><td class="num">-</td><td class="num">30 min</td><td>Big 5 personality + motivation. Answer honestly, no prep needed</td></tr>
+      <tr class="total"><td>Total (IT variant)</td><td class="num">81</td><td class="num">220 min</td><td>Official TCS iON totals for Foundation 65 + Advanced 16 + psychometric</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">* Per-section counts are reported by PrepInsta and other prep sites. TCS iON publishes only the part totals (65 and 16), so treat the split as a guide, not a promise.</p>
+
+  <div class="vs" aria-label="Paid versus free, in short">
+    <div>
+      <h3>Your paid exam - 25 Dec</h3>
+      <div class="price">₹999 · scorecard</div>
+      <p>You get a scorecard valid for 2 years. TCS is listed among 4,000+ corporates on the TCS iON portal, and the IT variant is aligned to the TCS Ninja/Digital pattern. But TCS iON will not arrange interviews and the score guarantees no job. You apply to each company yourself with your registration number and score.</p>
+    </div>
+    <div class="free">
+      <h3>Free TCS hiring drive - NextStep</h3>
+      <div class="price">₹0 · direct TCS route</div>
+      <p>TCS recruiting itself for Prime, Digital and Ninja through NextStep, where you must click “Apply For Drive”. The last drive (2024-2026 batches) closed 20 March 2026. Paying for the iON test above does not register you for this drive. Watch <a href="https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring" target="_blank" rel="noopener">tcs.com/careers</a> for the next one.</p>
+    </div>
+  </div>
+  <p class="note">Using the Cognitive or Non Tech variant (₹599) instead of IT? Skip the coding day on 23 Dec and spend that time on an extra Foundation mock.</p>
+</section>
+
+<section class="sheet" id="pad" aria-labelledby="pad-h">
+  <h2 id="pad-h">Five sheets. Tick one block at a time.</h2>
+  <p class="lede">20 to 24 Dec. About 3 focused hours a day, 15 hours total. Every sheet below is the same job as paper: three blocks, then stop. If a block is already easy for you, tick it and move on - do not grind it for pride.</p>
+
+  <article class="day-sheet" id="day-0">
+    <div class="day-head"><h3><span class="when">20 DEC</span> - Diagnostic + maths basics</h3><span class="block">ABOUT 3 HOURS</span></div>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d0t0"><span class="txt">Official TCS iON practice test<small>Dashboard → My Products → TCS iON NQT - IT → Get Started. Note your weak sections.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d0t1"><span class="txt">Percentages + Ratio practice<small>IndiaBIX percentage and ratio sets, timed. Aim for speed fixes, not perfection.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d0t2"><span class="txt">One Data Interpretation table set<small>Read the questions first, then the data. That order saves minutes.</small></span></label>
+  </article>
+
+  <article class="day-sheet" id="day-1">
+    <div class="day-head"><h3><span class="when">21 DEC</span> - Verbal + reasoning</h3><span class="block">ABOUT 3 HOURS</span></div>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d1t0"><span class="txt">Grammar rules + sentence completion<small>Prepositions, tenses, articles, error spotting first. Add one short email template.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d1t1"><span class="txt">Number/letter series + coding-decoding<small>Write the pattern rule in words before solving the next one.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d1t2"><span class="txt">Blood relations + directions<small>Draw both. Memory alone loses marks here.</small></span></label>
+  </article>
+
+  <article class="day-sheet" id="day-2">
+    <div class="day-head"><h3><span class="when">22 DEC</span> - Quant + Foundation mock</h3><span class="block">ABOUT 3 HOURS</span></div>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d2t0"><span class="txt">Number system + time-work + speed-time-distance<small>Percentage change speed matters most in DI. Use the on-screen calculator.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d2t1"><span class="txt">Profit-loss + simple/compound interest<small>Successive discounts and trains repeat most here. Drill them today.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d2t2"><span class="txt">Full Foundation mock, 75 minutes<small>LogicWiz free mock or the official practice test. Separate clocks, no pausing.</small></span></label>
+  </article>
+
+  <article class="day-sheet" id="day-3">
+    <div class="day-head"><h3><span class="when">23 DEC</span> - Coding, timed</h3><span class="block">SKIP IF COGNITIVE VARIANT</span></div>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d3t0"><span class="txt">Arrays + strings, full programs<small>Move zeros to end, count leaders, sort 0/1/2, string counts. Input reading included, every time.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d3t1"><span class="txt">Timed 90-minute coding block: 2 problems<small>Pick your fastest language - Python, C, C++ or Java. Finish Q1 in 25 minutes.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d3t2"><span class="txt">Rewrite every failed problem clean<small>Partly passing solutions still count. Subarray sums and largest-gap drills if time remains.</small></span></label>
+  </article>
+
+  <article class="day-sheet" id="day-4">
+    <div class="day-head"><h3><span class="when">24 DEC</span> - Simulation + light revision</h3><span class="block">STOP EARLY</span></div>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d4t0"><span class="txt">Timed run: Foundation 75 + Advanced 25<small>Back to back, like the real thing. Psychometric can be skimmed once.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d4t1"><span class="txt">Error log: redo every missed question type once<small>Write the type, not just the answer: "DI % change", "para jumble", etc.</small></span></label>
+    <label class="task"><input type="checkbox" class="task-check" data-key="d4t2"><span class="txt">Formula sheet + hall ticket check<small>One page: percentages, ratio, TSD, work, SP/CP, series rules, grammar traps. Then dashboard documents.</small></span></label>
+  </article>
+  <div class="footrow">
+    <p id="saveNote">Ticks save in this browser on this device. Share the page and your ticks do not travel with it.</p>
+    <button type="button" class="reset" id="resetBtn">Reset all ticks</button>
+  </div>
+</section>
+
+<section class="sheet" id="resources" aria-labelledby="res-h">
+  <h2 id="res-h">Best free resources, in order</h2>
+  <p class="lede">Links rechecked 21 Dec 2026. Everything here is free to use, though some sites ask for a free login. In 4 days a paid course sells you the same questions again.</p>
+
+  <div class="res-row">
+    <div><h3><a href="https://www.tcsion.com/hub/national-qualifier-test/it-career-readiness-pack" target="_blank" rel="noopener">Official TCS iON practice test</a></h3>
+    <p>Your pack includes 1 practice test plus 30+ hours of preparatory material: Dashboard → My Products → TCS iON NQT - IT → Get Started. This is the only resource that matches the real screen, timers and coding editor.</p></div>
+    <span class="tag official">INCLUDED · DO FIRST</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://placementpapers.app/tcs/previous-year-question-papers/" target="_blank" rel="noopener">Previous year papers, free PDFs</a></h3>
+    <p>2024 to 2026 practice papers rebuilt from candidate reports, with worked solutions and a free PDF download. TCS publishes no official past papers, so treat these as pattern trainers, not leaked questions.</p></div>
+    <span class="tag free">FREE PDF · NO LOGIN</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://takeuforward.org/blogs/interview-preparation/tcs-nqt-sheet?open=17220" target="_blank" rel="noopener">TCS coding sheet - TakeUForward</a></h3>
+    <p>Previous-year TCS coding problems with editorials: move zeros to the end, sort risk levels 0/1/2, count elements greater than all before them, count Sundays, string chunk problems. Do 12-15 of these, writing full programs. Not all 150.</p></div>
+    <span class="tag free">FREE · CODING SHEET</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://exams.logicwiz.ai/mock-tests/tcs-nqt-style" target="_blank" rel="noopener">LogicWiz free Foundation mock</a></h3>
+    <p>Free timed mock, no sign-up, one full mock a day. Separate 25-minute clocks per section and solutions with a percentile at the end. No coding section, so pair it with the coding sheet above.</p></div>
+    <span class="tag free">FREE · 1 MOCK/DAY</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://testbook.com/tcs-nqt/test-series" target="_blank" rel="noopener">Testbook TCS NQT test series</a></h3>
+    <p>52 tests listed as free: 19 chapter tests, 30 subject tests and 3 full tests. Login needed to attempt. Use the chapter tests for your weakest topics and ignore the Testbook Pass upsell.</p></div>
+    <span class="tag free">FREE · 52 TESTS</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://www.youtube.com/watch?v=S-Ji7aayH3A" target="_blank" rel="noopener">YouTube: Numerical one-shot - Yash Jain (KG)</a></h3>
+    <p>Full numerical ability in one long video with a PDF. Use it in chapters for weak topics at 1.5x, not as a watch-from-start course.</p></div>
+    <span class="tag free">FREE VIDEO</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://www.youtube.com/watch?v=HLemSdtdK6g" target="_blank" rel="noopener">YouTube: Aptitude + Reasoning 20-hour one-shot - OnlineStudy4u</a></h3>
+    <p>Concept-plus-mock coverage with PDFs linked in the description. Jump straight to your weak chapters only.</p></div>
+    <span class="tag free">FREE VIDEO</span>
+  </div>
+
+  <div class="res-row">
+    <div><h3><a href="https://www.youtube.com/watch?v=oUs2Exvk5n4" target="_blank" rel="noopener">YouTube: TCS NQT coding in 12 hours - OnlineStudy4u</a></h3>
+    <p>Input reading plus previous-year coding questions in Java and Python. Use it on 23 Dec before your timed coding block, or trace only the input format sections. Syllabus detail: <a href="https://testbook.com/tcs-nqt/syllabus-exam-pattern" target="_blank" rel="noopener">Testbook syllabus</a> and <a href="https://uiround.com/guides/tcs-nqt-exam-pattern-syllabus-and-coding-questions" target="_blank" rel="noopener">UIround coding-pattern guide</a>.</p></div>
+    <span class="tag free">FREE VIDEO</span>
+  </div>
+</section>
+
+<section class="sheet" id="topics" aria-labelledby="topics-h">
+  <h2 id="topics-h">What to study, in what order</h2>
+  <p class="lede">In Numerical, finish Step 1 before Step 2. In Reasoning, do the easy groups before arrangements. In Coding, finish Question 1 inside 25 minutes. Each topic below carries the mistake that costs the most marks, so you can check your working against it.</p>
+
+  <div class="syllabus-block">
+    <div class="syllabus-head">
+      <div><p class="kick">SYLLABUS · NUMERICAL ABILITY</p><h3>Numerical ability: what to study</h3></div>
+      <span class="tag official">20 Q* · 25 MIN</span>
+    </div>
+    <div class="syllabus-cols">
+      <div>
+        <h4>Step 1 · Basics</h4>
+        <ul>
+          <li><strong>Arithmetic topics.</strong> Percentages, ratio, profit-loss, averages. When stuck, set the base to 100.</li>
+          <li><strong>Time-based problems.</strong> Time-work and speed-distance. Convert km/h to m/s by multiplying by 5/18 before using lengths.</li>
+          <li><strong>Number systems.</strong> Unit digits and remainder cycles are faster than long division.</li>
+          <li><strong>LCM &amp; HCF.</strong> Use LCM as total work in work sums. HCF × LCM = product holds for two numbers only.</li>
+          <li><strong>Divisibility rules.</strong> Test 3, 9 and 11 first. They come up most.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Step 2 · Advanced</h4>
+        <ul>
+          <li><strong>Permutations &amp; combinations.</strong> Decide whether order matters before counting. “At least one” means 1 minus none.</li>
+          <li><strong>Probability.</strong> Identical objects and circular seating change the count. Check conditional cases for a changed sample space.</li>
+          <li><strong>Clocks &amp; calendars.</strong> Count odd days. A leap year adds one odd day.</li>
+        </ul>
+      </div>
+      <div class="star">
+        <h4>★ Asked again and again<span class="sub">Practise each 10+ times</span></h4>
+        <ul>
+          <li><strong>Successive discounts.</strong> Multiply the remainders. Two discounts a% and b% net to a + b - ab/100, not a + b.</li>
+          <li><strong>Simple &amp; compound interest.</strong> For 2 years, CI - SI = P × (r/100)². Watch half-yearly rate and time changes.</li>
+          <li><strong>Work (LCM method).</strong> Take LCM of days as total work, rates are LCM divided by days.</li>
+          <li><strong>Trains &amp; platforms.</strong> Add train and platform lengths, then divide by speed.</li>
+          <li><strong>Remainders.</strong> Track the cycle length. Do not change the divisor midway.</li>
+          <li><strong>Data interpretation.</strong> Read the questions first. Check unit, year and base value before calculating.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="syllabus-block">
+    <div class="syllabus-head">
+      <div><p class="kick">SYLLABUS · VERBAL ABILITY</p><h3>Verbal ability: scoring, but not automatic</h3></div>
+      <span class="tag official">25 Q* · 25 MIN</span>
+    </div>
+    <div class="syllabus-cols">
+      <div>
+        <h4>Reading comprehension<span class="sub">1 passage · 4-5 questions</span></h4>
+        <ul>
+          <li><strong>Main idea &amp; title.</strong> The first and last lines usually carry the main idea.</li>
+          <li><strong>Inferences &amp; details.</strong> The answer has to stay inside the passage. Options stronger than the passage are usually wrong.</li>
+          <li><strong>Author’s tone.</strong> Pick from words on the page, not from your own opinion.</li>
+          <li><strong>Vocabulary in context.</strong> Replace the word in the sentence and re-read. Context meaning beats the first dictionary meaning.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Grammar<span class="sub">Error-based questions</span></h4>
+        <ul>
+          <li><strong>Error spotting.</strong> Find subject and verb first. Long phrases between them hide errors.</li>
+          <li><strong>Sentence improvement.</strong> Pick the option that fixes the error and keeps the meaning.</li>
+          <li><strong>Subject-verb agreement.</strong> Each, every and either take a singular verb. Collective nouns like committee take a singular verb in formal English. With neither…nor, the verb agrees with the nearer subject.</li>
+          <li><strong>Tenses &amp; conditionals.</strong> Keep tense consistent inside a clause.</li>
+          <li><strong>Articles &amp; prepositions.</strong> Learn fixed pairs such as depend on and good at. “Discuss” takes no “about”. “An hour” but “a university”.</li>
+          <li><strong>Voice &amp; narration.</strong> A past reporting verb shifts the tense. Universal truths stay in present tense.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sentence skills<span class="sub">Vocabulary &amp; order</span></h4>
+        <ul>
+          <li><strong>Fill in the blanks.</strong> Both blanks have to fit. Check connector direction first. “Although” flips the meaning.</li>
+          <li><strong>Parajumbles.</strong> The opener has no pronoun pointing back to an earlier sentence. “However” and “therefore” rarely open a paragraph.</li>
+          <li><strong>Sentence completion.</strong> Collocation decides. A synonym with the right meaning can still break usage.</li>
+          <li><strong>Odd sentence out.</strong> Find the sentence that breaks the pronoun or topic chain.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="syllabus-note"><strong>Format alert.</strong> PrepInsta’s 2026 update reports Verbal as 20 sentence completion questions, 4 passage recall tasks (30 seconds to read, 90 seconds to write) and 1 formal email of 100+ words in 9 minutes. Other reports still list comprehension and grammar. Prepare sentence completion and one short email template as well, and keep grammar practice. Do not drop either side.</p>
+  </div>
+
+  <div class="syllabus-block">
+    <div class="syllabus-head">
+      <div><p class="kick">SYLLABUS · REASONING ABILITY</p><h3>Reasoning: easy groups first, puzzles next</h3></div>
+      <span class="tag official">20 Q* · 25 MIN</span>
+    </div>
+    <div class="syllabus-cols c4">
+      <div>
+        <h4><span class="sub" style="color:var(--coding)">START HERE</span>Series &amp; coding</h4>
+        <ul>
+          <li><strong>Number &amp; letter series.</strong> Check differences first, then squares, cubes and alternating patterns. Do not force the first pattern you see.</li>
+          <li><strong>Coding-decoding.</strong> Map letter positions, A=1 to Z=26. Check reverse-alphabet and vowel rules.</li>
+          <li><strong>Symbol / operator problems.</strong> Replace symbols one by one, then apply BODMAS.</li>
+          <li><strong>Analogy &amp; odd one out.</strong> State the rule in words before you answer.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="sub" style="color:var(--coding)">START HERE</span>Relations</h4>
+        <ul>
+          <li><strong>Blood relations.</strong> Draw the family tree. “Mother’s only son” can mean the man himself.</li>
+          <li><strong>Directions &amp; distances.</strong> Draw a compass and mark every turn. Left and right flip when you face south.</li>
+          <li><strong>Ranking &amp; order.</strong> Total = top rank + bottom rank - 1. Do not count the person twice.</li>
+          <li><strong>Inequalities.</strong> Chain only same-direction signs. Mixed signs give no conclusion.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="sub">THEN</span>Arrangements</h4>
+        <ul>
+          <li><strong>Linear seating.</strong> Place fixed and end positions first, on paper.</li>
+          <li><strong>Circular seating.</strong> Fix one person to stop rotation. Check facing centre or outside before using left and right.</li>
+          <li><strong>Floor / box puzzles.</strong> Draw the floor or box table first. “Immediately above” is not “somewhere above”.</li>
+          <li><strong>Visual reasoning.</strong> Separate mirror image from water image. Track opposite faces on cubes and dice.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="sub">THEN</span>Logic</h4>
+        <ul>
+          <li><strong>Courses of action.</strong> The action has to be practical and direct.</li>
+          <li><strong>Data sufficiency.</strong> Check whether one statement alone is enough before combining both.</li>
+          <li><strong>Cubes.</strong> Count painted faces by position, corner, edge, face centre, before using formulas.</li>
+          <li><strong>Clocks &amp; calendars.</strong> Mirror time = 11:60 minus the given time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="syllabus-block">
+    <div class="syllabus-head dark">
+      <div><p class="kick">SYLLABUS · PART B</p><h3>Advanced quant &amp; reasoning (Part B)</h3></div>
+      <span class="tag">14-16 Q* · 25 MIN SHARED</span>
+    </div>
+    <div class="syllabus-cols c2">
+      <div>
+        <h4 class="hd">Advanced Quant</h4>
+        <ul>
+          <li><strong>Logarithms.</strong> Convert to exponent form first. Log of a product splits, log of a sum does not. Argument and base stay positive.</li>
+          <li><strong>AP / GP series sums.</strong> Write the nth term before the sum formula. An infinite GP needs |r| &lt; 1.</li>
+          <li><strong>Quadratics.</strong> Sum of roots = -b/a, product = c/a. The sign of the discriminant tells the root type.</li>
+          <li><strong>Modulus.</strong> Split into sign cases on a number line. Squaring can add false roots, so check your answers.</li>
+          <li><strong>Probability &amp; combinations.</strong> Settle whether order matters first. That choice picks permutations or combinations.</li>
+          <li><strong>Geometry (circles).</strong> Radius to a tangent is perpendicular. The angle in a semicircle is 90 degrees. Arc length is not chord length.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="hd blue">Advanced Reasoning</h4>
+        <ul>
+          <li><strong>Multi-clue puzzles.</strong> Build a table first and place definite clues before conditional ones. Cap one set at about 6 minutes.</li>
+          <li><strong>Mixed-facing circular seating.</strong> Mark each person’s facing direction before using left or right. Outside-facing reverses sides.</li>
+          <li><strong>Coded relations.</strong> Write each symbol’s meaning at the top. Parent and child direction is the common slip.</li>
+          <li><strong>Coded inequalities.</strong> Rewrite the symbols as signs (&lt;, &gt;, =) first. Look for complementary either-or cases.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="syllabus-note">Prep-site reports put the shared-block targets at about 9+ for Digital and 12+ for Prime. Those numbers are unofficial. Treat them as a target, not a promise. Foundation topics also return here at higher difficulty, so a weak Foundation topic is still worth fixing first.</p>
+  </div>
+
+  <div class="syllabus-block">
+    <div class="syllabus-head">
+      <div><p class="kick" style="color:var(--coding)">CODING · IT ONLY</p><h3>Coding: the Digital and Prime decider</h3></div>
+      <span class="tag free">2 Q · 90 MIN</span>
+    </div>
+    <div class="syllabus-cols c2">
+      <div>
+        <h4 class="hd blue">Question 1 · Easy<span class="sub">Solve it, reach Digital</span></h4>
+        <ul>
+          <li><strong>Input reading.</strong> No template is given in the exam. Read all tokens yourself and match the sample spacing and brackets.</li>
+          <li><strong>Arrays &amp; strings.</strong> One pass handles most sums, maximums, reversals and palindromes. Handle empty and single-element input.</li>
+          <li><strong>Maths: primes, GCD, modulo.</strong> Test divisors up to √n only. 0 and 1 are not prime.</li>
+          <li><strong>Hashing &amp; frequency count.</strong> Use a count map for duplicates and anagrams. Watch case sensitivity.</li>
+          <li><strong>Sorting &amp; binary search.</strong> Sort only when order can change. Binary search needs sorted input.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="hd">Question 2 · Medium / Hard<span class="sub">Solve both, reach Prime</span></h4>
+        <ul>
+          <li><strong>Pattern problems.</strong> Write the row formula before writing loops. Match the sample spaces exactly.</li>
+          <li><strong>Two pointers.</strong> Sort first for pair-sum work. Skip duplicates where the question asks.</li>
+          <li><strong>Sliding window.</strong> Expand the right end, shrink the left while the window is invalid. Negative numbers break sum windows.</li>
+          <li><strong>Greedy.</strong> Sort by finish time, value or ratio as the problem asks. If greedy fails the samples, switch to DP.</li>
+          <li><strong>Recursion &amp; DP.</strong> Write base case, state and transition first. Memoize, or repeated subproblems blow up.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="syllabus-note">Reports disagree on the time split inside the 90 minutes. A safe target is Question 1 done in 25 minutes, then move on. Partly passing code still counts, so submit your best version before the clock ends.</p>
+  </div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--quant)"></i>Numerical</span>
+    <span><i style="background:var(--verbal)"></i>Verbal</span>
+    <span><i style="background:var(--reason)"></i>Reasoning</span>
+    <span><i style="background:var(--coding)"></i>Coding</span>
+    <span><i style="background:var(--signal-bright)"></i>Today / exam</span>
+  </div>
+</section>
+
+<section class="sheet" id="examday" aria-labelledby="exam-h">
+  <h2 id="exam-h">25 Dec - exam day sheet</h2>
+  <p class="lede">In-centre only, at your allotted TCS iON authorised centre. No negative marking, so an attempted guess always beats a blank.</p>
+  <ol class="exam-list">
+    <li><span class="n">1</span><span><strong>Hall ticket first.</strong> Download it from your TCS iON dashboard and carry exactly what your dashboard asks for - reporting time, centre and documents included.</span></li>
+    <li><span class="n">2</span><span><strong>Attempt everything.</strong> No negative marking and no pass/fail cutoff from TCS iON. Each company sets its own bar on your score, so every mark is worth taking.</span></li>
+    <li><span class="n">3</span><span><strong>Respect the section clocks.</strong> A finished section does not reopen. When Numerical ends, move on cleanly instead of mourning two questions.</span></li>
+    <li><span class="n">4</span><span><strong>IT variant: do not skip Advanced.</strong> Advanced performance is what TCS iON links to Ninja/Digital eligibility. Even a partly passing coding solution counts.</span></li>
+    <li><span class="n">5</span><span><strong>After the exam, apply.</strong> Complete your iON profile, apply on the Job Listing Portal, and apply directly on company portals with your registration number and score. The scorecard alone applies you nowhere.</span></li>
+  </ol>
+  <div class="footrow">
+    <p>Sources checked 17 Dec 2026: tcsion.com (NQT and NQT-IT pages), tcs.com/careers (All India NQT), PrepInsta, LogicWiz. Syllabus blocks checked 20 Dec 2026 via agent-reach web search (Testbook, FACE Prep) and the Meta AI thinking model in ego-browser. Resource links rechecked 21 Dec 2026 the same way. Per-section counts marked * are prep-site reports; official TCS iON totals are 65 Foundation, 16 Advanced, 81 total with the psychometric part.</p>
+    <button type="button" class="reset" onclick="document.getElementById('today').scrollIntoView({behavior:'smooth'})">Back to today</button>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var EXAM = new Date(2026,11,25);
+  var START = new Date(2026,11,20);
+  var PLAN = [
+    {title:"Diagnostic + maths basics", meta:"ABOUT 3 HOURS", tasks:[
+      ["Official TCS iON practice test","Dashboard → My Products → TCS iON NQT - IT → Get Started. Note your weak sections."],
+      ["Percentages + Ratio practice","IndiaBIX percentage and ratio sets, timed. Aim for speed fixes, not perfection."],
+      ["One Data Interpretation table set","Read the questions first, then the data. That order saves minutes."]]},
+    {title:"Verbal + reasoning", meta:"ABOUT 3 HOURS", tasks:[
+      ["Grammar rules + sentence completion","Prepositions, tenses, articles, error spotting first. Add one short email template."],
+      ["Number/letter series + coding-decoding","Write the pattern rule in words before solving the next one."],
+      ["Blood relations + directions","Draw both. Memory alone loses marks here."]]},
+    {title:"Quant + Foundation mock", meta:"ABOUT 3 HOURS", tasks:[
+      ["Number system + time-work + speed-time-distance","Percentage change speed matters most in DI. Use the on-screen calculator."],
+      ["Profit-loss + simple/compound interest","Successive discounts and trains repeat most here. Drill them today."],
+      ["Full Foundation mock, 75 minutes","LogicWiz free mock or the official practice test. Separate clocks, no pausing."]]},
+    {title:"Coding, timed", meta:"SKIP IF COGNITIVE VARIANT", tasks:[
+      ["Arrays + strings, full programs","Move zeros to end, count leaders, sort 0/1/2, string counts. Input reading included, every time."],
+      ["Timed 90-minute coding block: 2 problems","Pick your fastest language - Python, C, C++ or Java. Finish Q1 in 25 minutes."],
+      ["Rewrite every failed problem clean","Partly passing solutions still count. Subarray sums and largest-gap drills if time remains."]]},
+    {title:"Simulation + light revision", meta:"STOP EARLY", tasks:[
+      ["Timed run: Foundation 75 + Advanced 25","Back to back, like the real thing. Psychometric can be skimmed once."],
+      ["Error log: redo every missed question type once","Write the type, not just the answer: \"DI % change\", \"para jumble\", etc."],
+      ["Formula sheet + hall ticket check","One page: percentages, ratio, TSD, work, SP/CP, series rules, grammar traps. Then dashboard documents."]]}
+  ];
+  var WEEK = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+  var now = new Date(), today = midnight(now);
+  var diffStart = Math.round((today - midnight(START)) / 86400000);
+  var diffExam = Math.round((midnight(EXAM) - today) / 86400000);
+  var active = diffStart < 0 ? 0 : (diffStart > 4 ? 4 : diffStart);
+  var examDay = diffExam === 0;
+
+  var store = null;
+  try{ store = window.localStorage; store.setItem("__pad_test","1"); store.removeItem("__pad_test"); }
+  catch(e){ store = null; }
+  var state = {};
+  if(store){
+    try{ state = JSON.parse(store.getItem("tcs-nqt-pad-v1") || "{}"); }catch(e){ state = {}; }
+  }
+  function save(){
+    if(store){ try{ store.setItem("tcs-nqt-pad-v1", JSON.stringify(state)); }catch(e){} }
+  }
+
+  var heroTasks = document.querySelectorAll("#todayTasks .task");
+  var dayNumEl = document.getElementById("heroDayNum");
+  var weekdayEl = document.getElementById("heroWeekday");
+  var stampEl = document.getElementById("daysStamp");
+  var titleEl = document.getElementById("todayTitle");
+  var metaEl = document.getElementById("todayMeta");
+
+  if(examDay){
+    var d25 = new Date(2026,11,25);
+    dayNumEl.textContent = "25";
+    weekdayEl.textContent = WEEK[d25.getDay()] + " - exam day. In-centre at your TCS iON centre. Attempt everything.";
+    stampEl.textContent = "EXAM DAY";
+    titleEl.textContent = "Exam day - go in calm";
+    metaEl.textContent = "TODAY · NO NEGATIVE MARKING · ANSWER EVERY QUESTION";
+    var examTasks = [
+      ["Hall ticket + dashboard instructions checked","Exactly what your dashboard asks for."],
+      ["Reach centre early, calm pace","Section clocks lock - move on cleanly when one ends."],
+      ["Attempt Advanced even if Foundation felt rough","Advanced is linked to Ninja/Digital eligibility on the IT variant."]];
+    heroTasks.forEach(function(row,i){
+      var inp = row.querySelector("input"), txt = row.querySelector(".txt");
+      inp.setAttribute("data-key","exam"+i);
+      txt.childNodes[0].textContent = examTasks[i][0];
+      var sm = txt.querySelector("small"); if(sm){ sm.textContent = examTasks[i][1]; }
+    });
+  } else {
+    var d = new Date(2026,11,20 + active);
+    dayNumEl.textContent = String(20 + active);
+    weekdayEl.textContent = WEEK[d.getDay()] + " - prep day " + (active+1) + " of 5. Exam is 25 Dec 2026 at a TCS iON centre.";
+    stampEl.textContent = diffExam < 0 ? "EXAM DONE - SCORE APPLY TIME" : diffExam + (diffExam === 1 ? " DAY" : " DAYS") + " TO EXAM";
+    titleEl.textContent = PLAN[active].title;
+    heroTasks.forEach(function(row,i){
+      var txt = row.querySelector(".txt");
+      txt.childNodes[0].textContent = PLAN[active].tasks[i][0];
+      var sm = txt.querySelector("small"); if(sm){ sm.textContent = PLAN[active].tasks[i][1]; }
+    });
+    var sheet = document.getElementById("day-" + active);
+    if(sheet){ sheet.classList.add("is-today"); }
+    var railLink = document.querySelectorAll("#padRail a")[active];
+    if(railLink){ railLink.classList.add("is-today"); }
+  }
+
+  var allChecks = document.querySelectorAll(".task-check");
+  allChecks.forEach(function(inp){
+    var key = inp.getAttribute("data-key");
+    if(key && state[key]){ inp.checked = true; }
+  });
+
+  function dayKeys(i){
+    var keys = [];
+    allChecks.forEach(function(inp){
+      var k = inp.getAttribute("data-key") || "";
+      if(k.indexOf("d"+i+"t") === 0){ keys.push(k); }
+    });
+    return keys.filter(function(v,idx){ return keys.indexOf(v) === idx; });
+  }
+  function countDone(keys){
+    var n = 0;
+    keys.forEach(function(k){ if(state[k]){ n++; } });
+    return n;
+  }
+  function refreshCounts(slam){
+    var totalDone = 0, totalAll = 0;
+    for(var i=0;i<5;i++){
+      var keys = dayKeys(i);
+      var done = countDone(keys);
+      totalDone += done; totalAll += keys.length;
+      var prog = document.querySelector('[data-prog="'+i+'"]');
+      if(prog){ prog.textContent = done === keys.length && keys.length ? "SHEET DONE" : (done ? done + " / " + keys.length + " DONE" : ""); }
+    }
+    var overall = document.getElementById("overallProg");
+    if(overall){ overall.textContent = totalDone + " of " + totalAll + " blocks ticked." + (store ? " Ticks save on this device." : ""); }
+    var heroKeys = examDay ? ["exam0","exam1","exam2"] : dayKeys(active);
+    var hd = countDone(heroKeys);
+    if(metaEl && !examDay){ metaEl.textContent = "TODAY · " + PLAN[active].meta + " · " + hd + " OF 3 DONE"; }
+    if(metaEl && examDay){ metaEl.textContent = "TODAY · NO NEGATIVE MARKING · ANSWER EVERY QUESTION · " + hd + " OF 3 READY"; }
+    var allDone = hd === heroKeys.length && heroKeys.length > 0;
+    stampEl.classList.toggle("done", allDone);
+    if(allDone){
+      stampEl.textContent = examDay ? "EXAM DAY - GO" : "TODAY DONE - TEAR IT OFF";
+      if(slam){ stampEl.classList.remove("slam"); void stampEl.offsetWidth; stampEl.classList.add("slam"); }
+    } else if(!examDay){
+      stampEl.textContent = diffExam < 0 ? "EXAM DONE - SCORE APPLY TIME" : diffExam + (diffExam === 1 ? " DAY" : " DAYS") + " TO EXAM";
+    }
+  }
+
+  document.addEventListener("change", function(ev){
+    var inp = ev.target;
+    if(!inp.classList || !inp.classList.contains("task-check")){ return; }
+    var key = inp.getAttribute("data-key");
+    if(!key){ return; }
+    state[key] = !!inp.checked;
+    allChecks.forEach(function(other){
+      if(other.getAttribute("data-key") === key){ other.checked = inp.checked; }
+    });
+    save();
+    var heroKeys = examDay ? ["exam0","exam1","exam2"] : dayKeys(active);
+    var wasDone = countDone(heroKeys.map(function(k){ return k; }).filter(function(k){ return k !== key; })) === heroKeys.length - 1;
+    refreshCounts(!!inp.checked && wasDone);
+  });
+
+  var saveNote = document.getElementById("saveNote");
+  if(!store && saveNote){ saveNote.textContent = "Ticks only last while this page stays open in this browser."; }
+
+  var resetBtn = document.getElementById("resetBtn");
+  if(resetBtn){
+    resetBtn.addEventListener("click", function(){
+      state = {};
+      allChecks.forEach(function(inp){ inp.checked = false; });
+      save();
+      refreshCounts(false);
+    });
+  }
+  refreshCounts(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Percentages Cheatsheet - TCS iON NQT Prep Pad</title>
+<meta name="description" content="Every PrepInsta percentages formula, typeset clearly with when to use it and one worked example each.">
+<style>
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/libre-franklin-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/libre-franklin-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --paper:#ffffff;--desk:#ddd9cf;--ink:#171512;--ink-soft:#454036;--faint:#6b6557;
+  --hair:#ddd6c6;--signal:#c2410c;--signal-bright:#e4572e;--signal-wash:#fdf0e7;
+  --quant:#1d4ed8;--quant-wash:#eef3ff;--coding:#136f37;--coding-wash:#ecf6ee;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--desk);color:var(--ink);font-size:17px;line-height:1.55;padding:28px 18px 64px;scrollbar-color:var(--ink) var(--desk)}
+body::-webkit-scrollbar{width:12px}
+body::-webkit-scrollbar-track{background:var(--desk)}
+body::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--desk);border-radius:8px}
+::selection{background:#ffd9c9;color:var(--ink)}
+:focus-visible{outline:3px solid var(--signal-bright);outline-offset:3px;border-radius:4px}
+a{color:var(--quant);text-underline-offset:3px}
+a:hover{color:var(--signal)}
+.sheet{background:var(--paper);max-width:1120px;margin:0 auto 26px;border-radius:6px;box-shadow:0 22px 55px rgba(23,21,18,.20),0 3px 10px rgba(23,21,18,.12);padding:34px 44px 40px;position:relative}
+.perf{height:16px;margin:-18px -20px 22px;background-image:radial-gradient(circle at 9px 8px,var(--desk) 5px,transparent 5.5px);background-size:26px 16px;background-repeat:repeat-x;border-bottom:2px dashed #cfc8b6}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:16px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--signal)}
+nav.mainnav{display:flex;gap:6px;flex-wrap:wrap}
+nav.mainnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border:2px solid var(--ink);border-radius:999px}
+nav.mainnav a:hover{background:var(--ink);color:#fff}
+h1{font-size:clamp(3rem,8vw,5.2rem);line-height:.98;font-weight:900;letter-spacing:-.035em;margin-top:26px;font-variant-numeric:tabular-nums}
+h1 .pct{color:var(--quant)}
+.hero-sub{font-size:20px;color:var(--ink-soft);max-width:58ch;margin-top:12px;line-height:1.45}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.jump a{color:var(--quant);background:var(--quant-wash);border:2px solid var(--quant);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14.5px;text-decoration:none}
+.jump a:hover{background:var(--quant);color:#fff}
+section.sheet>h2{font-size:34px;font-weight:900;letter-spacing:-.025em;margin:6px 0 6px}
+.lede{color:var(--ink-soft);max-width:66ch;margin-bottom:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 34px;padding:22px 4px;border-bottom:1px solid var(--hair);align-items:start}
+.frow:last-child{border-bottom:none}
+.frow h3{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.when{color:var(--ink-soft);font-size:16px;margin-top:4px;max-width:44ch}
+.when strong{color:var(--ink)}
+.formula{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800;letter-spacing:-.01em;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--quant)}
+.formula .plain{color:var(--ink)}
+.ex{font-size:16px;color:var(--ink-soft);margin-top:6px;font-variant-numeric:tabular-nums}
+.ex strong{color:var(--ink)}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .14em;line-height:1.18;font-size:.82em}
+.frac>span:first-child{border-bottom:2.5px solid currentColor;padding:0 .38em .06em}
+.frac>span:last-child{padding:.06em .38em 0}
+sup{font-size:.62em}
+.callout{background:var(--quant-wash);border:2px solid var(--quant);border-radius:14px;padding:20px 24px;margin-top:24px}
+.callout h3{font-size:21px;margin-bottom:6px}
+.callout p{color:var(--ink-soft);max-width:70ch}
+.callout p strong{color:var(--ink)}
+.callout .formula{margin-top:8px}
+table.fracs{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+table.fracs th{text-align:left;font-size:13.5px;letter-spacing:.14em;border-bottom:3px solid var(--ink);padding:10px 12px 10px 0}
+table.fracs td{padding:12px 12px 12px 0;border-bottom:1px solid var(--hair);font-size:18px;vertical-align:top}
+table.fracs td.n{font-weight:800;white-space:nowrap;color:var(--quant)}
+.table-scroll{overflow-x:auto}
+details.quiz{border-bottom:1px solid var(--hair);padding:16px 4px}
+details.quiz summary{cursor:pointer;font-size:18.5px;font-weight:700;list-style:none;display:flex;gap:14px;align-items:flex-start}
+details.quiz summary::-webkit-details-marker{display:none}
+details.quiz summary .n{flex:none;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-top:1px;font-variant-numeric:tabular-nums}
+details.quiz summary:hover{color:var(--quant)}
+details.quiz .ans{margin:10px 0 4px 48px;color:var(--ink-soft);max-width:68ch;font-variant-numeric:tabular-nums}
+details.quiz .ans strong{color:var(--ink)}
+details.quiz .ans .got{color:var(--coding);font-weight:800}
+.trap{list-style:none;margin-top:8px}
+.trap li{display:flex;gap:14px;align-items:flex-start;padding:13px 4px;border-bottom:1px solid var(--hair);font-size:17.5px}
+.trap li:last-child{border-bottom:none}
+.trap .n{flex:none;width:34px;height:34px;border:2px solid var(--signal);color:var(--signal);background:var(--signal-wash);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-top:1px}
+.note{font-size:14.5px;color:var(--faint);max-width:66ch;margin-top:14px}
+.footrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.footrow p{color:var(--faint);font-size:14.5px;max-width:62ch}
+@media (max-width:760px){
+  .frow{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:640px){
+  body{padding:14px 10px 44px;font-size:16px}
+  .sheet{padding:22px 20px 26px}
+  .perf{margin:-8px -8px 14px}
+  section.sheet>h2{font-size:28px}
+  table.fracs{min-width:520px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;max-width:none;margin:0;border-radius:0;padding:18px 8px}
+  nav.mainnav,.jump,.perf{display:none}
+  details.quiz .ans{display:block}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="sheet" id="top">
+  <div class="perf" aria-hidden="true"></div>
+  <div class="topbar">
+    <a class="brand" href="index.html">TCS iON NQT <b>prep pad</b></a>
+    <nav class="mainnav" aria-label="Page sections">
+      <a href="index.html#today">Today</a>
+      <a href="index.html#pad">5-day pad</a>
+      <a href="#fractions">Fraction table</a>
+      <a href="#quiz">Self-test</a>
+    </nav>
+  </div>
+  <h1>Percentages<span class="pct"> %</span></h1>
+  <p class="hero-sub">Every formula on the PrepInsta percentages page, typeset so the fractions are actually readable, plus the 6 question patterns from PrepInsta's tips and how-to-solve-quickly pages. Each row gives the trigger words, the formula big, and one worked example. Source corrections are flagged where PrepInsta printed it wrong.</p>
+  <nav class="jump" aria-label="Jump to formula group">
+    <a href="#core">Core 4</a>
+    <a href="#change">Increase / decrease</a>
+    <a href="#successive">Successive</a>
+    <a href="#moreless">More than / less than</a>
+    <a href="#pop">Population</a>
+    <a href="#diff">% difference</a>
+    <a href="#fractions">Fractions</a>
+    <a href="#types">Question types</a>
+    <a href="#quiz">Self-test</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="sheet" id="core" aria-labelledby="core-h">
+  <h2 id="core-h">The core 4 - these cover most questions</h2>
+  <p class="lede">If you only memorise four rows, memorise these. Everything below is one of these four applied twice.</p>
+
+  <div class="frow">
+    <div>
+      <h3>1. Percentage itself</h3>
+      <p class="when">Trigger: <strong>"what percent is X of Y"</strong>, or "X is what % of Y". Y is the base - it goes on the bottom.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">Percentage =</span> <span class="frac"><span>Value</span><span>Total value</span></span> <span class="plain">x 100</span></p>
+      <p class="ex"><strong>Example:</strong> 35 out of 140 = <span class="frac"><span>35</span><span>140</span></span> x 100 = <strong>25%</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>2. a% of b</h3>
+      <p class="when">Trigger: <strong>"find 20% of 450"</strong>, "spent 12% of salary". Convert the % to a fraction first, then multiply.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">a% of b =</span> <span class="frac"><span>a</span><span>100</span></span> <span class="plain">x b</span></p>
+      <p class="ex"><strong>Example:</strong> 20% of 450 = <span class="frac"><span>20</span><span>100</span></span> x 450 = <strong>90</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>3. b is what % of a</h3>
+      <p class="when">Trigger: <strong>"30 is what percent of 120?"</strong> Same shape as row 1 - part on top, whole on the bottom.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">b as % of a =</span> <span class="frac"><span>b</span><span>a</span></span> <span class="plain">x 100</span></p>
+      <p class="ex"><strong>Example:</strong> 30 is <span class="frac"><span>30</span><span>120</span></span> x 100 = <strong>25%</strong> of 120</p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>4. Percentage change</h3>
+      <p class="when">Trigger: <strong>"increased / decreased by what %"</strong>. The denominator is always the <strong>old</strong> value, never the new one.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">% change =</span> <span class="frac"><span>Change</span><span>Old value</span></span> <span class="plain">x 100</span></p>
+      <p class="ex">Change = New - Old. <strong>Example:</strong> 80 to 100 is a change of 20, so <span class="frac"><span>20</span><span>80</span></span> x 100 = <strong>25% increase</strong></p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>x% as a fraction</h3>
+    <p>x% means x hundredths: <strong>x% = <span class="frac"><span>x</span><span>100</span></span></strong>. So 10% = <span class="frac"><span>10</span><span>100</span></span> = <span class="frac"><span>1</span><span>10</span></span>, and 25% = <span class="frac"><span>1</span><span>4</span></span>. When the % converts to a small fraction, multiply by the fraction instead of doing decimal % - it is faster and exact.</p>
+    <p style="margin-top:10px"><strong>Swap trick:</strong> a% of b = b% of a, always. If 20% of a = b, then b% of 20 is the same number - both equal <span class="frac"><span>20a</span><span>100</span></span> worked through. When one side has ugly numbers and the swapped side has round ones, swap.</p>
+  </div>
+</section>
+
+<section class="sheet" id="change" aria-labelledby="change-h">
+  <h2 id="change-h">Increase or decrease a number</h2>
+  <p class="lede">Trigger: "increase 500 by 10%", "price falls by 20%". One bracket does both directions.</p>
+
+  <div class="frow">
+    <div>
+      <h3>Increase N by S%</h3>
+      <p class="when">Add the % inside the bracket.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">New value = N x ( 1 +</span> <span class="frac"><span>S</span><span>100</span></span> <span class="plain">)</span></p>
+      <p class="ex"><strong>Example:</strong> 500 increased by 10% = 500 x 1.10 = <strong>550</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>Decrease N by S%</h3>
+      <p class="when">Subtract the % inside the bracket.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">New value = N x ( 1 -</span> <span class="frac"><span>S</span><span>100</span></span> <span class="plain">)</span></p>
+      <p class="ex"><strong>Example:</strong> 500 decreased by 10% = 500 x 0.90 = <strong>450</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>Go backwards to the old value</h3>
+      <p class="when">Trigger: <strong>"after a 20% rise it is now 660, what was it before?"</strong> Divide by the bracket - do not subtract 20% from 660.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">Old value =</span> <span class="frac"><span>New value</span><span>1 + <span class="frac"><span>S</span><span>100</span></span></span></span></p>
+      <p class="ex"><strong>Example:</strong> after +20% the value is 660, so old = 660 x <span class="frac"><span>100</span><span>120</span></span> = <strong>550</strong>. Subtracting 20% would wrongly give 528.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="successive" aria-labelledby="succ-h">
+  <h2 id="succ-h">Successive changes - the repeat question</h2>
+  <p class="lede">Trigger: two % changes in a row - "20% off, then a further 10% off", "prices rise 20% then 10%". The total is never the simple sum.</p>
+
+  <div class="frow">
+    <div>
+      <h3>Two increases, a% then b%</h3>
+      <p class="when">Both signs are plus.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">Effective change = a + b +</span> <span class="frac"><span>ab</span><span>100</span></span></p>
+      <p class="ex"><strong>Example:</strong> +20% then +10% = 20 + 10 + <span class="frac"><span>200</span><span>100</span></span> = <strong>+32%</strong>, not +30%. Rs.100 becomes Rs.132.</p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>Two discounts, a% then b%</h3>
+      <p class="when">Both signs flip from the row above - the middle term is subtracted.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">Effective discount = a + b -</span> <span class="frac"><span>ab</span><span>100</span></span></p>
+      <p class="ex"><strong>Example:</strong> 20% off then 10% off = 20 + 10 - 2 = <strong>28% off</strong>, not 30%. Rs.100 becomes Rs.72.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>Faster: multiply the brackets</h3>
+    <p>Skip the formula and multiply the leftover fractions. 20% off leaves 0.80, then 10% off leaves 0.90: <strong>100 x 0.80 x 0.90 = 72</strong>. This also handles a rise followed by a fall, where the formula signs get confusing.</p>
+    <p class="formula"><span class="plain">Final = Start x</span> <span class="frac"><span>100 - a</span><span>100</span></span> <span class="plain">x</span> <span class="frac"><span>100 - b</span><span>100</span></span></p>
+  </div>
+</section>
+
+<section class="sheet" id="moreless" aria-labelledby="ml-h">
+  <h2 id="ml-h">"More than" flips when you reverse it</h2>
+  <p class="lede">The most tested percentages trap. If A is R% more than B, B is <strong>not</strong> R% less than A - the base changed, so the % changes too.</p>
+
+  <div class="frow">
+    <div>
+      <h3>A is R% more than B</h3>
+      <p class="when">Then B is less than A by a smaller %:</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">B is less than A by</span> <span class="frac"><span>R</span><span>100 + R</span></span> <span class="plain">x 100 %</span></p>
+      <p class="ex"><strong>Example:</strong> A is 50% more than B. Take B = 100, so A = 150. B is <span class="frac"><span>50</span><span>150</span></span> x 100 = <strong>33.33% less</strong> than A.</p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>A is R% less than B</h3>
+      <p class="when">Then B is more than A by a larger %:</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">B is more than A by</span> <span class="frac"><span>R</span><span>100 - R</span></span> <span class="plain">x 100 %</span></p>
+      <p class="ex"><strong>Example:</strong> A is 20% less than B. Take B = 100, so A = 80. B is <span class="frac"><span>20</span><span>80</span></span> x 100 = <strong>25% more</strong> than A.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>Same formula: keeping spend constant</h3>
+    <p>Trigger: <strong>"price rises R%, how much must consumption fall so total spend stays the same?"</strong> Answer: cut consumption by <span class="frac"><span>R</span><span>100 + R</span></span> x 100 %. Price up 50% means consume <span class="frac"><span>50</span><span>150</span></span> = <strong>33.33% less</strong>.</p>
+    <p>Reverse trigger (IndiaBIX): <strong>"price falls R%, how much can consumption rise so total spend stays the same?"</strong> Answer: increase consumption by <span class="frac"><span>R</span><span>100 - R</span></span> x 100 %. Price down 20% means consume <span class="frac"><span>20</span><span>80</span></span> = <strong>25% more</strong> - base 100 check: Rs.100 of spend at Rs.80/unit buys 1.25 units instead of 1.</p>
+    <p>Exam shortcut for both rows above: <strong>set the base to 100</strong>, compute the other value, then use the core % change row. It is slower to write but almost impossible to get backwards.</p>
+  </div>
+</section>
+
+<section class="sheet" id="pop" aria-labelledby="pop-h">
+  <h2 id="pop-h">Population and depreciation over n years</h2>
+  <p class="lede">Trigger: "grows at R% per year for n years", "depreciates at R% per year". The bracket is raised to the power n - applied once per year.</p>
+
+  <div class="frow">
+    <div>
+      <h3>Population after n years</h3>
+      <p class="when">P is the population now, R is the yearly rate.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">P x ( 1 +</span> <span class="frac"><span>R</span><span>100</span></span> <span class="plain">)<sup>n</sup></span></p>
+      <p class="ex"><strong>Example:</strong> 10,000 growing at 10% for 2 years = 10,000 x 1.10<sup>2</sup> = <strong>12,100</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>Population n years ago</h3>
+      <p class="when">Going backwards means divide by the same power.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="frac"><span>P</span><span>( 1 + <span class="frac"><span>R</span><span>100</span></span> )<sup>n</sup></span></span></p>
+      <p class="ex"><strong>Example:</strong> now 12,100 at 10% growth, 2 years ago = 12,100 x <span class="frac"><span>1</span><span>1.10<sup>2</sup></span></span> = <strong>10,000</strong></p>
+    </div>
+  </div>
+
+  <div class="frow">
+    <div>
+      <h3>Machine value after n years (depreciation)</h3>
+      <p class="when">Same shape, minus sign. Value n years ago: divide instead of multiply.</p>
+    </div>
+    <div>
+      <p class="formula"><span class="plain">P x ( 1 -</span> <span class="frac"><span>R</span><span>100</span></span> <span class="plain">)<sup>n</sup></span></p>
+      <p class="ex"><strong>Example:</strong> Rs.50,000 depreciating at 10% for 2 years = 50,000 x 0.90<sup>2</sup> = <strong>Rs.40,500</strong></p>
+      <p class="formula" style="margin-top:10px"><span class="frac"><span>P</span><span>( 1 - <span class="frac"><span>R</span><span>100</span></span> )<sup>n</sup></span></span> <span class="plain">n years ago</span></p>
+      <p class="ex"><strong>Example:</strong> now worth Rs.40,500 at 10% depreciation, 2 years ago = 40,500 x <span class="frac"><span>1</span><span>0.90<sup>2</sup></span></span> = <strong>Rs.50,000</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="diff" aria-labelledby="diff-h">
+  <h2 id="diff-h">Percentage difference between two values</h2>
+  <p class="lede">Trigger: "what is the % difference between 40 and 60?" Unlike % change, neither value is the base - their average is.</p>
+
+  <div class="frow">
+    <div>
+      <h3>% difference</h3>
+      <p class="when">PrepInsta prints this formula with a plus in the numerator by mistake - it must be a minus (the gap between the values).</p>
+    </div>
+    <div>
+      <p class="formula"><span class="frac"><span>| V<sub>1</sub> - V<sub>2</sub> |</span><span><span class="frac"><span>V<sub>1</sub> + V<sub>2</sub></span><span>2</span></span></span></span> <span class="plain">x 100</span></p>
+      <p class="ex"><strong>Example:</strong> 40 and 60: gap = 20, average = 50, so <span class="frac"><span>20</span><span>50</span></span> x 100 = <strong>40%</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="fractions" aria-labelledby="frac-h">
+  <h2 id="frac-h">Fractions to % - the speed table</h2>
+  <p class="lede">Knowing these by sight turns a 20-second calculation into a 2-second lookup. The repeating ones (1/3, 1/6, 1/9, 1/11) are the ones exam options are built from.</p>
+  <div class="table-scroll">
+  <table class="fracs">
+    <thead><tr><th scope="col">Fraction</th><th scope="col">Percent</th><th scope="col">Fraction</th><th scope="col">Percent</th><th scope="col">Fraction</th><th scope="col">Percent</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1/2</td><td>50%</td><td class="n">1/8</td><td>12.5%</td><td class="n">2/3</td><td>66.67%</td></tr>
+      <tr><td class="n">1/3</td><td>33.33%</td><td class="n">1/9</td><td>11.11%</td><td class="n">3/4</td><td>75%</td></tr>
+      <tr><td class="n">1/4</td><td>25%</td><td class="n">1/10</td><td>10%</td><td class="n">5/8</td><td>62.5%</td></tr>
+      <tr><td class="n">1/5</td><td>20%</td><td class="n">1/11</td><td>9.09%</td><td class="n">7/8</td><td>87.5%</td></tr>
+      <tr><td class="n">1/6</td><td>16.67%</td><td class="n">1/12</td><td>8.33%</td><td class="n">3/8</td><td>37.5%</td></tr>
+      <tr><td class="n">1/7</td><td>14.29%</td><td class="n">1/13</td><td>7.69%</td><td class="n">1/14</td><td>7.14%</td></tr>
+      <tr><td class="n">1/15</td><td>6.67%</td><td class="n">1/16</td><td>6.25%</td><td class="n">1/20</td><td>5%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Built from the fractions, not memorised decimals: 1/6 = 16.67% because 1/3 = 33.33% halved; 3/8 = 37.5% because 1/8 = 12.5% tripled.</p>
+</section>
+
+<section class="sheet" id="types" aria-labelledby="types-h">
+  <h2 id="types-h">6 question patterns - say the method, then open</h2>
+  <p class="lede">These are the exact types PrepInsta drills on its tips and how-to-solve-quickly pages. Read the question, name the one-line method out loud, then open the row to check. That naming step is the whole skill.</p>
+
+  <details class="quiz">
+    <summary><span class="n">1</span><span>Mixtures: 60 litres is 80% milk. How much water is added so milk becomes 60%?</span></summary>
+    <p class="ans"><span class="got">20 litres</span> - fix the unchanged component. Milk stays 60 x 80% = 48 litres. New total at 60% milk = 48 x <span class="frac"><span>100</span><span>60</span></span> = 80 litres, so water added = 80 - 60 = <strong>20 litres</strong>. Twin trick (weighted mix): 6 parts at 25% + 4 parts at 30% in a 10-part vessel = <span class="frac"><span>6x25 + 4x30</span><span>10</span></span> = 27% - always take parts summing to 10.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">2</span><span>Fraction: numerator up 50%, denominator down 10%, new value is 4/5. Original fraction?</span></summary>
+    <p class="ans"><span class="got">12/25</span> - treat each part as a bracket: <span class="frac"><span>x</span><span>y</span></span> x <span class="frac"><span>150</span><span>100</span></span> x <span class="frac"><span>100</span><span>90</span></span> = <span class="frac"><span>4</span><span>5</span></span>, so <span class="frac"><span>x</span><span>y</span></span> = <span class="frac"><span>4</span><span>5</span></span> x <span class="frac"><span>90</span><span>150</span></span> = <span class="frac"><span>12</span><span>25</span></span>. Same bracket method as successive changes, applied top and bottom separately.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">3</span><span>Income: Ajay spends 40% of salary and saves Rs.480/month. Salary?</span></summary>
+    <p class="ans"><span class="got">Rs.800</span> - leftover % method. Saving = 100 - 40 = 60%, and 60% of salary = 480, so salary = 480 x <span class="frac"><span>100</span><span>60</span></span> = <strong>800</strong>. Whenever a rupees amount is "the rest", convert it to its % first, then scale to 100%.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">4</span><span>Population: 3,000 falls 4% in year 1, rises 5% in year 2. Final population?</span></summary>
+    <p class="ans"><span class="got">3,024</span> - multiply brackets, one per year: 3,000 x 0.96 x 1.05 = <strong>3,024</strong>. Net change is only +0.8%, not +1%, because the 5% rise applies to the smaller 2,880. Mixed up-then-down years are where formula-memorising fails and brackets win.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">5</span><span>Profit and loss: cost of 20 chairs = selling price of x tables. Profit is 25%. Find x.</span></summary>
+    <p class="ans"><span class="got">16 tables</span> - use the SP/CP ratio. Profit 25% means SP = 1.25 x CP per table. Since 20 chairs' cost equals x tables' selling price: x = <span class="frac"><span>20</span><span>1.25</span></span> = <strong>16</strong>. Set CP = 100 whenever a profit % appears - SP 125 is easier to ratio with than any formula.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">6</span><span>Swap trick: if 20% of a = b, then b% of 20 equals what % of a?</span></summary>
+    <p class="ans"><span class="got">4% of a</span> - a% of b always equals b% of a. Here b = 20% of a, so b% of 20 = 20% of b = 20% of (20% of a) = <span class="frac"><span>20</span><span>100</span></span> x <span class="frac"><span>20</span><span>100</span></span> x a = <strong>4% of a</strong>. Test: a = 100 gives b = 20, and 20% of 20 = 4.</p>
+  </details>
+</section>
+
+<section class="sheet" id="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">30-second self-test</h2>
+  <p class="lede">Say your answer out loud, then open the row. These are the five PrepInsta practice questions, condensed. Two of them had errors on that page - the worked answers here are corrected.</p>
+
+  <details class="quiz">
+    <summary><span class="n">1</span><span>Peaches are now 50% more expensive. By what % must consumption fall to keep spend the same?</span></summary>
+    <p class="ans"><span class="got">33.33%</span> - use the flip formula: <span class="frac"><span>50</span><span>150</span></span> x 100 = 33.33%. Setting base Rs.100: new price Rs.150, so buy 100 x <span class="frac"><span>100</span><span>150</span></span> = 66.67 units instead of 100.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">2</span><span>Someone saved 10% of income. Income rises 20%, but savings stay the same in rupees. By what % did spending rise?</span></summary>
+    <p class="ans"><span class="got">22 2/9%</span> - old income 100: save 10, spend 90. New income 120, still save 10, so spend 110. Rise = 20 on a base of 90: <span class="frac"><span>20</span><span>90</span></span> x 100 = 22.22%.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">3</span><span>A salary spends 12% + 25% + 20% + 30%, leaving Rs.1,040 for everything else. What is the salary?</span></summary>
+    <p class="ans"><span class="got">Rs.8,000</span> - spent total is 87%, so the leftover 13% equals 1,040. Whole salary = 1,040 x <span class="frac"><span>100</span><span>13</span></span> = <strong>8,000</strong>.</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">4</span><span>Yasir earns 20% less than Xavier. By what % does Xavier earn more than Yasir?</span></summary>
+    <p class="ans"><span class="got">25%</span> - base 100 trick: Xavier = 100, Yasir = 80. Xavier over Yasir = <span class="frac"><span>20</span><span>80</span></span> x 100 = 25%. (PrepInsta asked this the other way round and printed a mismatched answer - trust the base-100 method.)</p>
+  </details>
+
+  <details class="quiz">
+    <summary><span class="n">5</span><span>Pass mark is 290. A candidate scores 203 plus gets 12% of the total marks deducted - what is the total?</span></summary>
+    <p class="ans"><span class="got">725</span> - let total = x. Then 203 + 12% of x = 290, so 12% of x = 87, and x = 87 x <span class="frac"><span>100</span><span>12</span></span> = <strong>725</strong>.</p>
+  </details>
+</section>
+
+<section class="sheet" aria-labelledby="trap-h">
+  <h2 id="trap-h">Four traps that cost marks</h2>
+  <ul class="trap">
+    <li><span class="n">1</span><span><strong>Wrong base.</strong> "% change" divides by the old value; "b is what % of a" divides by a. Read which value is named second - that is the denominator.</span></li>
+    <li><span class="n">2</span><span><strong>Successive % are not added.</strong> 20% off then 10% off is 28% off, not 30%. Multiply the brackets (0.80 x 0.90) and you cannot go wrong.</span></li>
+    <li><span class="n">3</span><span><strong>"More than" does not reverse symmetrically.</strong> 50% more one way is 33.33% less the other way. When in doubt, base = 100.</span></li>
+    <li><span class="n">4</span><span><strong>Percentage points are not percent.</strong> A rise from 20% to 25% is +5 percentage points, but a 25% increase in relative terms (<span class="frac"><span>5</span><span>20</span></span>). Options exploit this confusion.</span></li>
+  </ul>
+  <div class="footrow">
+    <p>Formulas and question types from PrepInsta Percentages Formulas, Tips and Tricks, and How To Solve Quickly pages, cross-checked against IndiaBIX Percentage Formulas (all checked 20 Dec 2026), typeset with corrections noted inline. Next: <a href="index.html#pad">back to the 5-day pad</a>, or drill percentages on <a href="https://www.indiabix.com/aptitude/percentage/" target="_blank" rel="noopener">IndiaBIX percentage questions</a>.</p>
+    <button type="button" onclick="window.print()" style="font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;color:var(--ink)">Print this sheet</button>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
