@@ -2,3 +2,6 @@
 _site/
 .DS_Store
 Thumbs.db
+
+.venv/
+_scrape/
