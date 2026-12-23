@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
 <title>Formulas &amp; Tricks - TCS iON NQT Prep Pad</title>
 <meta name="description" content="Formulas, shortcuts, traps, concepts, and coding patterns for TCS iON NQT arranged as a clean scannable reference ledger.">
 <style>
@@ -161,12 +161,13 @@ h1 .accent{color:var(--quant)}
 }
 
 .frow{
-  display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.05fr);
-  gap:10px 26px;padding:22px 6px;border-bottom:1px solid var(--hair);align-items:start;
-  transition:background-color 140ms var(--ease-out);
+  display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.08fr);
+  gap:12px 30px;padding:26px 8px;border-bottom:1px solid var(--hair);align-items:start;
+  border-left:3px solid transparent;
+  transition:border-color 140ms var(--ease-out);
 }
 .frow:last-child{border-bottom:none}
-.frow.is-done{opacity:.62}
+.frow.is-done{opacity:.58}
 .frow input.row-check{
   appearance:none;-webkit-appearance:none;
   width:24px;height:24px;margin-top:3px;
@@ -193,18 +194,20 @@ h1 .accent{color:var(--quant)}
 }
 .kind-label.trick{color:var(--quant)}
 .frow-desc{
-  margin-top:6px;font-size:15.5px;color:var(--ink-soft);line-height:1.5;
-  white-space:pre-wrap;overflow-wrap:anywhere;
+  margin-top:8px;font-size:16.5px;color:var(--ink-soft);line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;max-width:46ch;
 }
 .frow-src{margin-top:8px;font-size:13px;color:var(--faint)}
 .frow-src a{color:var(--faint);text-decoration-color:var(--hair)}
 .frow-right{min-width:0}
 .display-formula{
-  font-size:clamp(1.08rem,1.65vw,1.34rem);
-  font-weight:800;line-height:1.45;letter-spacing:-.01em;
+  font-size:clamp(1.18rem,1.9vw,1.48rem);
+  font-weight:800;line-height:1.55;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;
   white-space:pre-wrap;overflow-wrap:anywhere;
 }
+.display-formula .math-line{display:block;margin-bottom:4px}
+.display-formula .math-line:last-child{margin-bottom:0}
 .display-formula.quant{color:var(--quant)}
 .display-formula.reasoning{color:var(--reason)}
 .display-formula.verbal{color:var(--verbal)}
@@ -214,13 +217,21 @@ h1 .accent{color:var(--quant)}
   white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .ex-note{
-  margin-top:8px;padding:10px 14px;
-  background:var(--hover);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;
-  font-size:14.5px;color:var(--ink-soft);line-height:1.5;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-  font-variant-numeric:tabular-nums;
+  margin-top:10px;padding:12px 16px;
+  background:var(--hover);border:1px solid var(--hair);border-left:4px solid var(--ink);border-radius:0 6px 6px 0;
+  font-size:15.5px;color:var(--ink);line-height:1.65;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
 }
-.ex-note.trap{background:var(--signal-wash);border-left-color:var(--signal);color:var(--ink)}
+.ex-note .ex-step{
+  display:block;padding:2px 0;
+}
+.ex-note .ex-step + .ex-step{
+  border-top:1px dashed var(--hair);padding-top:5px;margin-top:4px;
+}
+.ex-note .ex-arrow{
+  color:var(--faint);font-weight:800;margin-right:6px;
+}
+.ex-note.trap{background:var(--signal-wash);border-color:var(--signal);border-left-color:var(--signal);color:var(--ink)}
 
 .empty{padding:40px 20px;text-align:center;color:var(--ink-soft)}
 .empty h3{font-size:22px;color:var(--ink);margin-bottom:8px}
@@ -244,7 +255,7 @@ table.src-table td.num{font-weight:800;white-space:nowrap}
   .pill:hover{background:var(--hover)}
   .pill.active:hover{background:var(--ink)}
   .jump a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-  .frow:hover{background:var(--hover)}
+  .frow:hover{border-left-color:var(--ink)}
   .frow-src a:hover{color:var(--signal)}
 }
 @media (max-width:900px){
@@ -483,6 +494,60 @@ function renderChrome(filtered){
   document.getElementById("progressSummary").textContent = `${doneCount} / ${total} ticked | saved locally`;
 }
 
+function appendMathText(parent, text){
+  const re = /\^(\([^)]+\)|[a-zA-Z0-9+-]+)/g;
+  let last = 0;
+  let m;
+  while((m = re.exec(text)) !== null){
+    if(m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const sup = document.createElement("sup");
+    sup.style.fontSize = "0.72em";
+    sup.textContent = m[1].startsWith("(") ? m[1].slice(1, -1) : m[1];
+    parent.appendChild(sup);
+    last = re.lastIndex;
+  }
+  if(last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+
+function renderFormulaBlock(el, raw){
+  const lines = String(raw || "").split(/\r?\n|;\s+/).map(s => s.trim()).filter(Boolean);
+  lines.forEach(line => {
+    const sp = document.createElement("span");
+    sp.className = "math-line";
+    appendMathText(sp, line);
+    el.appendChild(sp);
+  });
+}
+
+function renderExampleSteps(el, raw){
+  const text = String(raw || "").trim();
+  if(!text) return;
+  const parts = text
+    .split(/\s*(?:\r?\n|\u2192|\u21D2|->|;\s+)\s*/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  const steps = [];
+  parts.forEach(p => {
+    if(p.length > 52 && /,\s+(?=[a-zA-Z0-9(]+\s*=)/.test(p)){
+      p.split(/,\s+(?=[a-zA-Z0-9(]+\s*=)/).forEach(sub => steps.push(sub.trim()));
+    }else{
+      steps.push(p);
+    }
+  });
+  steps.forEach((step, idx) => {
+    const line = document.createElement("span");
+    line.className = "ex-step";
+    if(idx > 0 && parts.length > 1){
+      const arrow = document.createElement("span");
+      arrow.className = "ex-arrow";
+      arrow.textContent = "\u2192";
+      line.appendChild(arrow);
+    }
+    appendMathText(line, step);
+    el.appendChild(line);
+  });
+}
+
 function renderSheets(filtered){
   const main = document.getElementById("content");
   const jump = document.getElementById("topicJump");
@@ -589,18 +654,18 @@ function renderSheets(filtered){
       if(it.kind === "formula"){
         const fm = document.createElement("div");
         fm.className = `display-formula ${it.section}`;
-        fm.textContent = it.body;
+        renderFormulaBlock(fm, it.body);
         right.appendChild(fm);
         if(it.example){
           const ex = document.createElement("div");
           ex.className = "ex-note";
-          ex.textContent = it.example;
+          renderExampleSteps(ex, it.example);
           right.appendChild(ex);
         }
       }else if(it.example){
         const ex = document.createElement("div");
         ex.className = "ex-note" + (it.kind === "trap" ? " trap" : "");
-        ex.textContent = it.example;
+        renderExampleSteps(ex, it.example);
         right.appendChild(ex);
       }else{
         const emptyNote = document.createElement("div");
