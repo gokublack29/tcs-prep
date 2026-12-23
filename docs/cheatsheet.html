@@ -53,11 +53,11 @@ a{color:var(--quant);text-underline-offset:3px}
 button,a,summary,label{touch-action:manipulation}
 button,input,select{font:inherit;color:inherit}
 button{user-select:none;-webkit-user-select:none}
-.skip-link{
+a.skip-link{
   position:absolute;left:-9999px;top:0;z-index:20;
   background:var(--ink);color:#fff;padding:10px 16px;font-weight:800;border-radius:0 0 6px 0;
 }
-.skip-link:focus{left:0}
+a.skip-link:focus{left:0}
 .shell{max-width:1160px;margin:0 auto}
 .sheet{
   background:var(--paper);
@@ -134,7 +134,7 @@ h1 .accent{color:var(--quant)}
 }
 .tab .dot{width:9px;height:9px;border-radius:2px;flex:none}
 .tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.tab-count{font-size:12px;opacity:.78;font-variant-numeric:tabular-nums}
+.tab-count{font-size:12px;opacity:.88;font-variant-numeric:tabular-nums}
 .tool-controls{
   display:grid;grid-template-columns:minmax(220px,1fr) auto auto auto;gap:8px;align-items:center;
 }
@@ -260,7 +260,7 @@ h1 .accent{color:var(--quant)}
 }
 .entry:last-child{border-bottom:none;padding-bottom:6px}
 .entry.is-hidden{display:none}
-.entry.is-done .entry-main{opacity:.52}
+.entry.is-done .entry-main{opacity:.65}
 .entry-head{
   display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:4px;
 }
@@ -416,7 +416,7 @@ input.tick:active{transform:scale(0.94)}
   text-align:center;padding:44px 20px;display:none;
 }
 .empty-state.show{display:block}
-.empty-state h3{font-size:21px;margin-bottom:6px}
+.empty-state h2{font-size:21px;margin-bottom:6px}
 .empty-state p{color:var(--ink-soft);margin-bottom:14px}
 .sources-sheet{margin-top:24px;padding:24px 34px 28px}
 .sources-sheet summary{
@@ -443,6 +443,7 @@ input.tick:active{transform:scale(0.94)}
 
 @media (hover:hover) and (pointer:fine){
   a:hover{color:var(--signal)}
+  a.skip-link:hover{color:#fff}
   nav.mainnav a:hover{background:var(--ink);color:#fff}
   .btn:hover{background:var(--ink);color:#fff}
   .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
@@ -672,7 +673,7 @@ q = deque([(sr, sc, 0)])
 seen = {(sr, sc)}
 dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]</code></pre></div><div class="entry-src">Graph &amp; grid template</div></div><div class="check-slot"><input type="checkbox" class="tick" aria-label="Mark Unit-weight shortest path uses BFS reviewed"></div></article></section>
     <section class="sheet empty-state" id="emptyState">
-      <h3>Nothing matches that filter.</h3>
+      <h2>Nothing matches that filter.</h2>
       <p>Clear the search box or switch back to All topics.</p>
       <button class="btn primary" type="button" id="emptyResetBtn">Show all items</button>
     </section>
