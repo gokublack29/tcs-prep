@@ -307,3 +307,17 @@ Skip items drop to faint ink to mark what to leave for later.
 - **Don't** load Libre Franklin from a webfont service or add a second display family.
 - **Don't** set the page in a dark colour scheme.
 The built page declares a light colour scheme only.
+
+## Motion & Touch Baseline
+
+All interactive controls stay fast and physical without adding decorative scroll animations.
+
+- **Easing tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for entrances and state feedback, and `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for reversals.
+- **Durations:** Keep button and option transitions between 120ms and 180ms, and never animate keyboard navigation jumps.
+- **Properties:** Always list exact properties (`transform`, `background-color`, `border-color`, `color`, `opacity`) instead of `transition: all`.
+- **Press feel:** Buttons and option cards respond with `:active { transform: scale(0.98); }` on click or tap.
+- **Hover gating:** Wrap hover states in `@media (hover: hover) and (pointer: fine)` so touch screens do not leave sticky highlights.
+- **Tap targets:** Interactive controls, nav pills, and option rows keep at least 44px height on touch viewports.
+- **Mobile inputs:** Form controls use at least `16px` font size on small screens to avoid iOS auto-zoom.
+- **Native baseline:** Set `-webkit-tap-highlight-color: transparent` on `html`, `touch-action: manipulation` on buttons and links, `user-select: none` on button labels, and `overscroll-behavior: contain` on scrollable question maps.
+- **Reduced motion:** Keep color, border, and opacity transitions at 150ms while disabling movement, scale, and smooth scroll.
