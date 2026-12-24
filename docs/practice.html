@@ -495,12 +495,12 @@ table.ref td.m{font-weight:800;color:var(--quant);white-space:nowrap}
       <select id="topicSelect" aria-label="Filter by topic"></select>
       <select id="sourceSelect" aria-label="Filter by source"></select>
       <select id="statusSelect" aria-label="Filter by status">
-        <option value="all">All statuses</option>
-        <option value="unseen">Unseen</option>
-        <option value="missed">Missed</option>
-        <option value="solved">Solved</option>
-        <option value="revealed">Shown</option>
-        <option value="bookmarked">Saved</option>
+        <option value="all">All questions</option>
+        <option value="unseen">Not attempted</option>
+        <option value="missed">Wrong - retry</option>
+        <option value="solved">Correct / solved</option>
+        <option value="revealed">Answer revealed</option>
+        <option value="bookmarked">Bookmarked</option>
       </select>
       <button class="btn" type="button" id="shuffleBtn">Shuffle</button>
       <button class="btn" type="button" id="clearFiltersBtn">Reset</button>
@@ -1140,7 +1140,7 @@ function renderCard(){
       const nextStatus = entry.status === "solved" ? undefined : "solved";
       state.answers[q.id] = Object.assign({}, getEntry(q.id), {status: nextStatus, at: Date.now()});
       saveState();
-      refresh();
+      refreshCardAndMap();
     });
     const revBtn = document.createElement("button");
     revBtn.type = "button";
@@ -1171,7 +1171,7 @@ function renderCard(){
         const nextStatus = entry.status === "solved" ? undefined : "solved";
         state.answers[q.id] = Object.assign({}, getEntry(q.id), {status: nextStatus, at: Date.now()});
         saveState();
-        refresh();
+        refreshCardAndMap();
       });
       actions.appendChild(doneBtn);
     }
@@ -1184,7 +1184,7 @@ function renderCard(){
       revBtn.addEventListener("click", () => {
         state.answers[q.id] = Object.assign({}, getEntry(q.id), {status: "revealed", at: Date.now()});
         saveState();
-        refresh();
+        refreshCardAndMap();
       });
       actions.appendChild(revBtn);
     }else if(checked && hasKey){
@@ -1196,7 +1196,7 @@ function renderCard(){
         const bm = !!entry.bookmarked;
         state.answers[q.id] = {bookmarked: bm};
         saveState();
-        refresh();
+        refreshCardAndMap();
       });
       actions.appendChild(retryBtn);
     }
@@ -1209,7 +1209,7 @@ function renderCard(){
   bm.addEventListener("click", () => {
     state.answers[q.id] = Object.assign({}, getEntry(q.id), {bookmarked: !entry.bookmarked});
     saveState();
-    refresh();
+    refreshCardAndMap();
   });
   actions.appendChild(bm);
 
@@ -1405,7 +1405,7 @@ function checkCurrent(){
     state.answers[q.id] = Object.assign({}, e, {status, at: Date.now()});
   }
   saveState();
-  refresh();
+  refreshCardAndMap();
 }
 
 function goRelative(delta){
@@ -1436,13 +1436,14 @@ function jumpNextUnsolved(){
 
 function refreshCardAndMap(){
   const stats = computeStats();
+  renderHero(stats);
+  renderFilters(stats);
   renderProgress(stats);
   renderCard();
   fillMap(document.getElementById("qmap"), false);
   fillMap(document.getElementById("qmapMobile"), true);
   fillStats(document.getElementById("statsBody"), stats);
   fillStats(document.getElementById("statsBodyMobile"), stats);
-  renderHero(stats);
 }
 
 function refresh(){
@@ -1558,7 +1559,7 @@ document.addEventListener("keydown", ev => {
     const e = getEntry(q.id);
     state.answers[q.id] = Object.assign({}, e, {bookmarked: !e.bookmarked});
     saveState();
-    refresh();
+    refreshCardAndMap();
     return;
   }
   if(k === "t"){
